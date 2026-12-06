@@ -1,0 +1,58 @@
+/* Softech product UI kit tokens v1.0.0 (29 Nov 2026). Generated from one table; don't edit by hand. */
+/* Plain CSS variables. Tailwind 4 projects import theme.css, which maps these to utilities. */
+:root {
+  /* Accent: a setting. These are Evergreen's shades; applyAccent(hex) in lib/accent.ts replaces all eight. */
+  --sx-accent: #0F7B55;
+  --sx-accent-hover: #0F6C4C;
+  --sx-accent-deep: #105C42;
+  --sx-accent-soft: #E2EFEB;
+  --sx-accent-tint: #F1F7F5;
+  --sx-on-accent: #FFFFFF;
+  --sx-accent-text: #0F7B55;
+  --sx-accent-line: #0F7B55;
+  /* Neutrals */
+  --sx-canvas: #F4F5F7;
+  --sx-sand: #ECEEF1;
+  --sx-surface: #FFFFFF;
+  --sx-line: #E4E6EA;
+  --sx-line-strong: #CFD3DA;
+  --sx-ink: #121317;
+  --sx-body: #3D424B;
+  --sx-muted: #61666F;
+  --sx-inverse: #0B0C0E;
+  /* Status: fixed, never the accent */
+  --sx-success: #13804B; --sx-success-soft: #E6F4EC; --sx-success-ink: #0B5E36;
+  --sx-warning: #B45309; --sx-warning-soft: #FDF1E0; --sx-warning-ink: #8A3F05;
+  --sx-error: #C9302C; --sx-error-soft: #FCEBEA; --sx-error-ink: #A1221E;
+  --sx-info: #2459C6; --sx-info-soft: #E8EFFC; --sx-info-ink: #1B4499;
+  /* Type: Host Grotesk, 400 text, 500 labels, 600 titles and figures (never 700) */
+  --sx-font: "Host Grotesk", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sx-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sx-text-micro: 11px; --sx-text-micro-line: 1.35; --sx-text-micro-tracking: 0.01em;
+  --sx-text-caption: 12px; --sx-text-caption-line: 1.4; --sx-text-caption-tracking: 0;
+  --sx-text-small: 13px; --sx-text-small-line: 1.45; --sx-text-small-tracking: 0;
+  --sx-text-ui: 14px; --sx-text-ui-line: 1.5; --sx-text-ui-tracking: 0;
+  --sx-text-read: 15px; --sx-text-read-line: 1.55; --sx-text-read-tracking: 0;
+  --sx-text-lead: 17px; --sx-text-lead-line: 1.5; --sx-text-lead-tracking: -0.005em;
+  --sx-text-title: 20px; --sx-text-title-line: 1.3; --sx-text-title-tracking: -0.015em;
+  --sx-text-heading: 24px; --sx-text-heading-line: 1.2; --sx-text-heading-tracking: -0.02em;
+  --sx-text-display: 30px; --sx-text-display-line: 1.12; --sx-text-display-tracking: -0.025em;
+  /* Shape */
+  --sx-radius-field: 12px;
+  --sx-radius-tile: 12px;
+  --sx-radius-card: 16px;
+  --sx-radius-sheet: 20px;
+  --sx-shadow-card: 0 1px 2px rgba(18,19,23,0.04), 0 1px 1px rgba(18,19,23,0.03);
+  --sx-shadow-lift: 0 10px 30px -12px rgba(18,19,23,0.22);
+  --sx-shadow-float: 0 18px 50px -18px rgba(18,19,23,0.35);
+  /* Motion */
+  --sx-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --sx-ease-spring: cubic-bezier(0.2, 1.25, 0.35, 1);
+  --sx-ease-turn: cubic-bezier(0.65, 0, 0.35, 1);
+  --sx-fast: 120ms;
+  --sx-base: 200ms;
+  --sx-slow: 320ms;
+  --sx-sheet: 420ms;
+  /* Layout: the demo bar and phone tabs set these when they are on screen */
+  --sx-bar: 0px; --sx-tabs: 0px; --sx-sidebar: 248px;
+}

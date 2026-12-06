@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Softechinfra Design System</title>
+<link rel="icon" href="logo/svg/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="tokens/tokens.css">
+<style>
+/* The guide itself: the system's own tokens, a reading column with a section index on the left from 1024 px. */
+:root {
+  --bg: var(--color-canvas); --panel: #FFFFFF; --text: var(--color-body); --head: var(--color-ink); --mut: var(--color-muted);
+  --rule: var(--color-line); --acc: var(--color-primary); --acc-soft: var(--color-primary-soft); --well: var(--color-sand);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0E0F12; --panel: #17191D; --text: #C3C5CA; --head: #F3F2EE; --mut: #969AA1; --rule: #2A2D33; --acc: #8FDDB5; --acc-soft: rgba(143,221,181,.12); --well: #1E2025; color-scheme: dark }
+}
+:root[data-theme="dark"] { --bg: #0E0F12; --panel: #17191D; --text: #C3C5CA; --head: #F3F2EE; --mut: #969AA1; --rule: #2A2D33; --acc: #8FDDB5; --acc-soft: rgba(143,221,181,.12); --well: #1E2025; color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--font-body); -webkit-font-smoothing: antialiased }
+a { color: var(--acc); text-underline-offset: 3px }
+code, .mono { font-family: var(--font-mono); font-size: .86em }
+h1, h2, h3 { color: var(--head); font-weight: 500; margin: 0; text-wrap: balance }
+p { margin: 0; max-width: 68ch }
+.shell { max-width: 1240px; margin: 0 auto; padding-inline: 20px; padding-block: 0 96px; display: grid; gap: 40px }
+@media (min-width: 1024px) { .shell { grid-template-columns: 200px minmax(0, 1fr); gap: 56px; padding-inline: 32px } }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 28px; grid-column: 1 / -1; border-bottom: 1px solid var(--rule) }
+.top img { height: 26px; display: block }
+.top .ver { font-size: 13px; color: var(--mut) }
+nav.toc { position: sticky; top: 24px; align-self: start; display: none; font-size: 14px }
+@media (min-width: 1024px) { nav.toc { display: grid; gap: 4px } }
+nav.toc a { color: var(--mut); text-decoration: none; padding: 4px 0 }
+nav.toc a:hover { color: var(--head) }
+main { display: grid; gap: 88px; min-width: 0 }
+section { display: grid; gap: 22px; min-width: 0; scroll-margin-top: 24px }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--mut) }
+.hero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.03; letter-spacing: -0.045em; margin-top: 10px }
+.hero .lead { font-size: 19px; line-height: 1.55; color: var(--head); max-width: 60ch; margin-top: 18px }
+h2 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.08; letter-spacing: -0.03em }
+h3 { font-size: 18px; letter-spacing: -0.01em }
+.doc { font-size: 14px; color: var(--mut) }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 22px; padding: 24px; min-width: 0 }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)) }
+.grid-2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) }
+.tile { border-radius: 18px; border: 1px solid var(--rule); overflow: hidden; background: var(--panel); display: grid; min-width: 0 }
+.tile .art { height: 150px; display: grid; place-items: center; padding: 20px }
+.tile .art img { max-width: 100%; max-height: 100%; display: block }
+.tile .cap { padding: 12px 16px; border-top: 1px solid var(--rule); font-size: 13px; display: grid; gap: 2px }
+.tile .cap b { color: var(--head); font-weight: 500 }
+.on-cream { background: #F6F5F1 } .on-white { background: #FFFFFF } .on-ink { background: #121317 } .on-green { background: #0F7B55 } .on-sand { background: #EFEDE8 }
+.lines { display: grid; border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; background: var(--panel) }
+.lines div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 14px 18px; border-top: 1px solid var(--rule); align-items: baseline }
+.lines div:first-child { border-top: 0 }
+.lines span:first-child { color: var(--head); font-size: 17px; letter-spacing: -0.01em }
+.lines span:last-child { color: var(--mut); font-size: 13px; text-align: right }
+@media (max-width: 560px) { .lines div { grid-template-columns: 1fr } .lines span:last-child { text-align: left } }
+.traits { display: flex; flex-wrap: wrap; gap: 8px }
+.trait { padding: 8px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--rule); font-size: 14px }
+.trait b { color: var(--head); font-weight: 500 }
+.swatch { border-radius: 16px; border: 1px solid var(--rule); overflow: hidden; background: var(--panel) }
+.swatch .chip { height: 88px }
+.swatch .info { padding: 12px 14px; font-size: 13px; display: grid; gap: 2px }
+.swatch .info b { color: var(--head); font-weight: 500; font-size: 14px }
+.swatch .info .mono { color: var(--mut) }
+.scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); border-radius: 14px; overflow: hidden; border: 1px solid var(--rule) }
+.scale.warm { grid-template-columns: repeat(11, minmax(0, 1fr)) }
+.scale div { height: 64px; display: flex; align-items: flex-end; padding: 6px; font-family: var(--font-mono); font-size: 10.5px }
+.spec { display: grid; gap: 0; border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; background: var(--panel) }
+.spec .row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 18px 20px; border-top: 1px solid var(--rule); align-items: baseline }
+.spec .row:first-child { border-top: 0 }
+.spec .meta { font-size: 12.5px; color: var(--mut); font-family: var(--font-mono); line-height: 1.5 }
+.spec .sample { color: var(--head); min-width: 0; overflow-wrap: anywhere }
+@media (max-width: 640px) { .spec .row { grid-template-columns: 1fr; gap: 6px } }
+/* Live components, in the brand's own light colours whatever the guide's theme */
+.stage { border-radius: 22px; padding: 28px; box-shadow: inset 0 0 0 1px var(--rule); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; min-width: 0 }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 999px; font: 500 15px/1 var(--font-body); text-decoration: none; border: 0; cursor: pointer; transition: background-color .2s var(--motion-ease-out), box-shadow .2s var(--motion-ease-out), translate .15s }
+.btn:active { translate: 0 1px }
+.btn svg { transition: transform .3s var(--motion-ease-out) }
+.btn:hover svg { transform: translateX(3px) }
+.btn-primary { background: #0F7B55; color: #fff } .btn-primary:hover { background: #0B6646 }
+.btn-secondary { background: #fff; color: #121317; box-shadow: inset 0 0 0 1px #E6E3DC } .btn-secondary:hover { box-shadow: inset 0 0 0 1px #CFCAC0 }
+.btn-dark2 { background: rgba(255,255,255,.07); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.15) } .btn-dark2:hover { background: rgba(255,255,255,.12) }
+.btn-light { background: #fff; color: #121317 }
+.btn:focus-visible, .card:focus-visible, .pb:focus-visible { outline: 2px solid #0F7B55; outline-offset: 2px }
+.txtlink { color: #0F7B55; font-weight: 500; font-size: 15px; text-decoration: none; display: inline-flex; gap: 6px; align-items: center }
+.eyepill { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #E6E3DC; font-size: 12.5px; color: #121317 }
+.tag { display: inline-flex; height: 26px; align-items: center; padding: 0 10px; border-radius: 999px; background: #E3F2EA; color: #0A4F37; font-size: 12.5px; font-weight: 500 }
+.pb { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #E3DFD6, 0 6px 18px -10px rgba(18,20,23,.35); text-decoration: none }
+.pb span { font-size: 11.5px; font-weight: 500; color: #4A4F57 }
+.pb img { height: 17px; display: block }
+.itile { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 1px #E6E3DC; color: #0F7B55 }
+.card { display: grid; gap: 6px; width: min(100%, 320px); padding: 22px; border-radius: 28px; background: #F6F5F1; color: #4A4D55; text-decoration: none; transition: box-shadow .3s var(--motion-ease-out), translate .3s var(--motion-ease-out) }
+.card:hover { translate: 0 -3px; box-shadow: inset 0 0 0 1px #CFCAC0, 0 14px 28px -22px rgba(18,19,23,.32) }
+.card b { color: #121317; font-weight: 500; font-size: 19px; letter-spacing: -0.015em; line-height: 1.3 }
+.card small { font-size: 14.5px; line-height: 1.5 }
+.case { display: grid; gap: 8px; width: min(100%, 300px); padding: 20px; border-radius: 20px; background: #F6F5F1; box-shadow: inset 0 0 0 1px #E6E3DC; color: #4A4D55; font-size: 13.5px }
+.case .k { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #55585F; font-weight: 500 }
+.case .t { color: #121317; font-size: 16.5px; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em }
+.case .n { color: #121317; font-size: 34px; font-weight: 500; letter-spacing: -0.04em; line-height: 1 }
+.field { display: flex; gap: 10px; width: min(100%, 460px); flex-wrap: wrap }
+.field input { flex: 1 1 200px; height: 48px; border-radius: 999px; border: 0; padding: 0 20px; font: 15px var(--font-body); background: #F6F5F1; color: #121317; box-shadow: inset 0 0 0 1px #E6E3DC; outline: none }
+.field input:focus { background: #fff; box-shadow: inset 0 0 0 2px #0F7B55 }
+.ptile { display: grid; gap: 14px; width: min(100%, 300px); padding: 22px; border-radius: 20px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); color: rgba(255,255,255,.65); font-size: 14.5px; text-decoration: none }
+.ptile img { height: 26px; filter: grayscale(1) invert(1); opacity: .62; transition: opacity .3s }
+.ptile:hover img { opacity: .95 }
+.stat b { display: block; color: #121317; font-size: 46px; font-weight: 500; letter-spacing: -0.04em; line-height: 1 }
+.stat span { font-size: 13px; color: #6A6D74 }
+/* Motion demos */
+.demo-mark { width: 74px; height: 74px; overflow: visible }
+.turn { transform-box: fill-box; transform-origin: 50% 50%; animation: ds-turn 3.6s var(--motion-ease-turn) infinite }
+.tp { animation: ds-tp 3.6s var(--motion-ease-turn) infinite }
+.bp { animation: ds-bp 3.6s var(--motion-ease-turn) infinite }
+@keyframes ds-turn { 0%, 40% { transform: rotate(0) } 90%, 100% { transform: rotate(180deg) } }
+@keyframes ds-tp { 0%, 40%, 90%, 100% { translate: 0 0 } 65% { translate: 1.8px -3.3px } }
+@keyframes ds-bp { 0%, 40%, 90%, 100% { translate: 0 0 } 65% { translate: -1.8px 3.3px } }
+.ripple span { display: inline-block; animation: ds-ripple 3.6s var(--motion-ease-out) infinite; animation-delay: calc(var(--i) * 55ms + 1.2s) }
+@keyframes ds-ripple { 0%, 14%, 100% { translate: 0 0 } 6% { translate: 0 -6px } }
+.rise { animation: ds-rise 4s var(--motion-ease-out) infinite }
+@keyframes ds-rise { 0%, 8% { opacity: 0; translate: 0 14px } 26%, 100% { opacity: 1; translate: 0 0 } }
+@media (prefers-reduced-motion: reduce) { .turn, .tp, .bp, .ripple span, .rise { animation: none } .card, .btn, .btn svg { transition: none } }
+.dont { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)) }
+.dont .tile .art { height: 110px }
+.x { color: #B23A26; font-weight: 500 }
+.files { columns: 2 280px; font-size: 14px; margin: 0; padding-left: 18px }
+.files li { margin-bottom: 4px }
+footer.end { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 22px; font-size: 13.5px; color: var(--mut) }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <img src="logo/svg/softechinfra-logo.svg" alt="Softechinfra">
+    <span class="ver">Design system v1.0 · 6 October 2026</span>
+  </header>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#brand">Brand</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Typography</a><a href="#layout">Layout</a><a href="#components">Components</a><a href="#motion">Motion</a><a href="#imagery">Icons and imagery</a><a href="#templates">Templates</a><a href="#files">Files</a>
+  </nav>
+
+  <main>
+    <section class="hero" aria-labelledby="t">
+      <span class="eyebrow">Softechinfra design system</span>
+      <h1 id="t">Everything that makes Softechinfra look and sound like itself.</h1>
+      <p class="lead">The brand, the Turn logo, colour, type, layout, components, motion and templates, as they are live on softechinfra.com. Each section links to its full guide in this folder.</p>
+    </section>
+
+    <section id="brand" aria-labelledby="h-brand">
+      <span class="eyebrow">01 · Brand</span>
+      <h2 id="h-brand">AI-first solutions, built to run your business.</h2>
+      <p>A software and AI company, founded in India in 2017, with clients in six countries. We design the solution, build the software and the AI inside it, and keep it running. A solutions company, not an app agency: AI and automation lead, and industries and clients are the evidence.</p>
+      <div class="lines">
+        <div><span>AI-first solutions, built to run your business.</span><span>Home headline</span></div>
+        <div><span>We design the solution, build the software and the AI inside it, and keep it running.</span><span>The model</span></div>
+        <div><span>We design, build and run software and AI.</span><span>Signature line</span></div>
+        <div><span>Have a project in mind? Let’s plan it together.</span><span>Closing invitation</span></div>
+        <div><span>Clarity in 30 minutes.</span><span>Booking promise</span></div>
+      </div>
+      <div class="traits"><span class="trait"><b>Clear</b>, not jargon</span><span class="trait"><b>Confident</b>, not boastful</span><span class="trait"><b>Professional</b>, not casual</span><span class="trait"><b>Human</b>, not corporate</span><span class="trait"><b>Honest</b>: real numbers or none</span></div>
+      <p class="doc">Full guides: <a href="brand/brand-guidelines.md">brand guidelines</a> (positioning, facts we can state, partners, Clara) and <a href="brand/voice-and-copy.md">voice and copy</a> (rules, calls to action, words to use and avoid).</p>
+    </section>
+
+    <section id="logo" aria-labelledby="h-logo">
+      <span class="eyebrow">02 · Logo</span>
+      <h2 id="h-logo">The Turn</h2>
+      <p>Two quarter-circles, each a square with one soft corner, offset so they turn into an S. Turned half a revolution, the mark lands on itself; every logo animation uses that. The name is Host Grotesk 560, outlined, with the f and t sharing one crossbar.</p>
+      <div class="grid">
+        <div class="tile"><div class="art on-cream"><img src="logo/svg/softechinfra-logo.svg" alt="Logo on cream" style="height:34px"></div><div class="cap"><b>Primary</b><span class="mono">softechinfra-logo.svg</span></div></div>
+        <div class="tile"><div class="art on-ink"><img src="logo/svg/softechinfra-logo-on-dark.svg" alt="Logo on dark" style="height:34px"></div><div class="cap"><b>On dark</b><span class="mono">softechinfra-logo-on-dark.svg</span></div></div>
+        <div class="tile"><div class="art on-green"><img src="logo/svg/softechinfra-logo-white.svg" alt="White logo" style="height:34px"></div><div class="cap"><b>White</b><span class="mono">softechinfra-logo-white.svg</span></div></div>
+        <div class="tile"><div class="art on-white"><img src="logo/svg/softechinfra-logo-black.svg" alt="Black logo" style="height:34px"></div><div class="cap"><b>One colour</b><span class="mono">softechinfra-logo-black.svg</span></div></div>
+        <div class="tile"><div class="art on-cream"><img src="logo/svg/softechinfra-logo-stacked.svg" alt="Stacked logo" style="height:96px"></div><div class="cap"><b>Stacked</b><span class="mono">softechinfra-logo-stacked.svg</span></div></div>
+        <div class="tile"><div class="art on-white"><img src="logo/svg/softechinfra-mark.svg" alt="Mark" style="height:80px"></div><div class="cap"><b>Mark</b><span class="mono">softechinfra-mark.svg</span></div></div>
+        <div class="tile"><div class="art on-ink"><img src="logo/svg/softechinfra-logo-stacked-on-dark.svg" alt="Stacked logo on dark" style="height:96px"></div><div class="cap"><b>Stacked on dark</b><span class="mono">softechinfra-logo-stacked-on-dark.svg</span></div></div>
+        <div class="tile"><div class="art on-sand"><img src="logo/svg/app-icon.svg" alt="App icon" style="height:92px"></div><div class="cap"><b>App icon</b><span class="mono">app-icon.svg · icons/</span></div></div>
+        <div class="tile"><div class="art on-sand" style="gap:14px;grid-auto-flow:column"><img src="logo/icons/favicon-32.png" alt="32 px favicon" style="height:32px;image-rendering:pixelated"><img src="logo/icons/favicon-16.png" alt="16 px favicon" style="height:16px;image-rendering:pixelated"></div><div class="cap"><b>Favicons, 32 and 16 px</b><span class="mono">favicon-small.svg, favicon.ico</span></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="panel" style="display:grid;gap:8px"><h3>Clear space and size</h3><p style="font-size:15px">Keep the height of one quarter-circle (half the mark) empty on every side. The full logo goes no smaller than 18 px tall on screen or 8 mm in print; below that, use the mark alone, which works down to 16 px.</p></div>
+        <div class="panel" style="display:grid;gap:8px"><h3>Colour</h3><p style="font-size:15px">Evergreen mark and ink name on light. Mint mark and white name on ink. All white on colour fields, all black in one-colour print. Nothing else.</p></div>
+      </div>
+      <h3>Don’t</h3>
+      <div class="dont">
+        <div class="tile"><div class="art on-cream"><svg viewBox="0 0 64.22 100" style="height:64px"><path fill="#0F7B55" d="M64.22 43.119L64.22 2.84A2.752 2.752 0 0 0 61.292 0.094A45.872 45.872 0 0 0 18.442 42.944A2.752 2.752 0 0 0 21.189 45.872L61.468 45.872A2.752 2.752 0 0 0 64.22 43.119Z"/><path fill="#E0A23A" d="M-0 56.881L0 97.16A2.752 2.752 0 0 0 2.928 99.906A45.872 45.872 0 0 0 45.778 57.056A2.752 2.752 0 0 0 43.031 54.128L2.752 54.128A2.752 2.752 0 0 0 -0 56.881Z"/></svg></div><div class="cap"><span class="x">Two colours</span></div></div>
+        <div class="tile"><div class="art on-cream"><img src="logo/svg/softechinfra-logo.svg" alt="" style="height:34px;transform:scaleX(1.35)"></div><div class="cap"><span class="x">Stretched</span></div></div>
+        <div class="tile"><div class="art on-cream"><img src="logo/svg/softechinfra-mark.svg" alt="" style="height:60px;transform:rotate(30deg)"></div><div class="cap"><span class="x">Rotated</span></div></div>
+        <div class="tile"><div class="art on-cream"><span style="font:600 26px/1 Arial,sans-serif;color:#121317;letter-spacing:.02em">SOFTECH INFRA</span></div><div class="cap"><span class="x">Typed in another font</span></div></div>
+        <div class="tile"><div class="art on-cream"><span style="width:72px;height:72px;border-radius:50%;background:#0F7B55;display:grid;place-items:center;box-shadow:0 10px 20px rgba(0,0,0,.25)"><img src="logo/svg/softechinfra-mark-white.svg" alt="" style="height:36px"></span></div><div class="cap"><span class="x">In a badge, with effects</span></div></div>
+      </div>
+      <p class="doc">Full guide and every file: <a href="logo/README.md">logo/README.md</a>.</p>
+    </section>
+
+    <section id="colour" aria-labelledby="h-colour">
+      <span class="eyebrow">03 · Colour</span>
+      <h2 id="h-colour">One accent on warm neutrals</h2>
+      <p>Evergreen is for actions and the logo, about 5% of a page. Cream and white carry the rest, with ink type. No gradient washes, no pastel fields.</p>
+      <div class="grid">
+        <div class="swatch"><div class="chip" style="background:#0F7B55"></div><div class="info"><b>Evergreen</b><span class="mono">#0F7B55 · primary</span><span>White on it 5.3:1</span></div></div>
+        <div class="swatch"><div class="chip" style="background:#0B6646"></div><div class="info"><b>Evergreen hover</b><span class="mono">#0B6646</span><span>White on it 7.0:1</span></div></div>
+        <div class="swatch"><div class="chip" style="background:#E3F2EA"></div><div class="info"><b>Primary soft</b><span class="mono">#E3F2EA</span><span>Deep text on it 8.3:1</span></div></div>
+        <div class="swatch"><div class="chip" style="background:#8FDDB5"></div><div class="info"><b>Mint</b><span class="mono">#8FDDB5 · accent on dark</span><span>On ink 11.6:1</span></div></div>
+        <div class="swatch"><div class="chip" style="background:#121317"></div><div class="info"><b>Ink</b><span class="mono">#121317</span><span>On cream 17.0:1</span></div></div>
+        <div class="swatch"><div class="chip" style="background:#4A4D55"></div><div class="info"><b>Body</b><span class="mono">#4A4D55</span><span>On cream 7.7:1</span></div></div>
+        <div class="swatch"><div class="chip" style="background:#6A6D74"></div><div class="info"><b>Muted</b><span class="mono">#6A6D74</span><span>On cream 4.8:1</span></div></div>
+        <div class="swatch"><div class="chip" style="background:#F6F5F1"></div><div class="info"><b>Cream canvas</b><span class="mono">#F6F5F1</span><span>Page background</span></div></div>
+        <div class="swatch"><div class="chip" style="background:#EFEDE8"></div><div class="info"><b>Sand</b><span class="mono">#EFEDE8</span><span>Image wells, fills</span></div></div>
+        <div class="swatch"><div class="chip" style="background:#FFFFFF"></div><div class="info"><b>Surface</b><span class="mono">#FFFFFF</span><span>Cards, panels, menus</span></div></div>
+        <div class="swatch"><div class="chip" style="background:#E6E3DC"></div><div class="info"><b>Line</b><span class="mono">#E6E3DC</span><span>1 px rings; hover #CFCAC0</span></div></div>
+        <div class="swatch"><div class="chip" style="background:#C2412D"></div><div class="info"><b>Error</b><span class="mono">#C2412D</span><span>Text on light #B23A26</span></div></div>
+      </div>
+      <div class="scale" aria-label="Evergreen scale">
+        <div style="background:#EEF8F2;color:#0A4F37">50</div><div style="background:#E3F2EA;color:#0A4F37">100</div><div style="background:#C3E6D3;color:#0A4F37">200</div><div style="background:#8FDDB5;color:#0A4F37">300</div><div style="background:#3FA77A;color:#fff">400</div><div style="background:#0F7B55;color:#fff">500</div><div style="background:#0B6646;color:#fff">700</div><div style="background:#0A4F37;color:#fff">800</div><div style="background:#083B29;color:#fff">900</div><div style="background:#052619;color:#fff">950</div>
+      </div>
+      <div class="scale warm" aria-label="Warm neutral scale">
+        <div style="background:#FAF9F6;color:#4A4D55">50</div><div style="background:#F3F1EC;color:#4A4D55">100</div><div style="background:#E6E3DC;color:#4A4D55">200</div><div style="background:#D3CFC6;color:#4A4D55">300</div><div style="background:#A3A5AB;color:#121317">400</div><div style="background:#6A6D74;color:#fff">500</div><div style="background:#4A4D55;color:#fff">600</div><div style="background:#34363C;color:#fff">700</div><div style="background:#1F2025;color:#fff">800</div><div style="background:#121317;color:#fff">900</div><div style="background:#0B0C0E;color:#fff">950</div>
+      </div>
+      <p class="doc">Roles, dark-surface values, every contrast pair and the rules: <a href="color/color.md">color/color.md</a>. Values for code: <a href="tokens/README.md">tokens/</a>.</p>
+    </section>
+
+    <section id="type" aria-labelledby="h-type">
+      <span class="eyebrow">04 · Typography</span>
+      <h2 id="h-type">Host Grotesk, two weights</h2>
+      <p>Medium for headings and emphasis, regular for everything else. Tight tracking on headings, open line height on text.</p>
+      <div class="spec">
+        <div class="row"><div class="meta">Display<br>60 · 1.03 · −0.045em</div><div class="sample" style="font-size:clamp(36px,5vw,60px);line-height:1.03;letter-spacing:-0.045em;font-weight:500">AI-first solutions, built to run your business.</div></div>
+        <div class="row"><div class="meta">H2<br>46 · 1.06 · −0.035em</div><div class="sample" style="font-size:clamp(30px,3.6vw,46px);line-height:1.06;letter-spacing:-0.035em;font-weight:500">Start with a sprint. Stay for years.</div></div>
+        <div class="row"><div class="meta">H3<br>24 · 1.25 · −0.02em</div><div class="sample" style="font-size:24px;line-height:1.25;letter-spacing:-0.02em;font-weight:500">AI agents for calls and chat</div></div>
+        <div class="row"><div class="meta">Lead<br>18 · 1.6</div><div class="sample" style="font-size:18px;line-height:1.6;color:var(--text)">We design the solution, build the software and the AI inside it, and keep it running.</div></div>
+        <div class="row"><div class="meta">Body<br>16 · 1.6</div><div class="sample" style="font-size:16px;line-height:1.6;color:var(--text)">Answer every enquiry, qualify it and book the next step, at any hour. The agent works inside the CRM you already run.</div></div>
+        <div class="row"><div class="meta">Caption<br>13 · 1.4</div><div class="sample" style="font-size:13px;color:var(--mut)">2.5M+ farmer records · Insurance · India</div></div>
+        <div class="row"><div class="meta">Eyebrow<br>12 · +0.1em · upper</div><div class="sample eyebrow">Featured case study</div></div>
+        <div class="row"><div class="meta">Mono<br>JetBrains Mono</div><div class="sample" style="font-family:var(--font-mono);font-size:14px">POST /api/leads → 201 Created</div></div>
+      </div>
+      <p class="doc">Scale, rules and where to get the fonts: <a href="typography/typography.md">typography/typography.md</a>.</p>
+    </section>
+
+    <section id="layout" aria-labelledby="h-layout">
+      <span class="eyebrow">05 · Layout</span>
+      <h2 id="h-layout">A 1,200 px column, pills and soft corners</h2>
+      <div class="grid-2">
+        <div class="panel" style="display:grid;gap:8px"><h3>Grid and spacing</h3><p style="font-size:15px">Container 1,200 px with 20 px gutters on phones and 32 px from 640 px. A 4 px spacing base; 96–128 px between sections. Breakpoints at 640, 768, 1024 and 1280.</p></div>
+        <div class="panel" style="display:grid;gap:8px"><h3>Shape and elevation</h3><p style="font-size:15px">Pills for every button, 28 px cards with 22 px image wells inside, 20–24 px panels. Surfaces separate with a 1 px line, not shadows; hover adds a soft drop and a 3 px lift.</p></div>
+      </div>
+      <div class="stage on-white" style="box-shadow:inset 0 0 0 1px #E6E3DC;align-items:flex-end">
+        <div style="width:64px;height:64px;border-radius:999px;background:#E3F2EA"></div>
+        <div style="width:96px;height:64px;border-radius:28px;background:#F6F5F1;box-shadow:inset 0 0 0 1px #E6E3DC"></div>
+        <div style="width:96px;height:64px;border-radius:22px;background:#EFEDE8"></div>
+        <div style="width:96px;height:64px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px #E6E3DC"></div>
+        <div style="width:96px;height:64px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px #E6E3DC"></div>
+        <div style="width:44px;height:44px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px #E6E3DC"></div>
+        <span class="mono" style="color:#6A6D74;font-size:12px">pill · 28 · 22 · 20 · 16 · 10</span>
+      </div>
+      <p class="doc">Grid, spacing, radius, elevation and page rhythm: <a href="layout/layout.md">layout/layout.md</a>.</p>
+    </section>
+
+    <section id="components" aria-labelledby="h-comp">
+      <span class="eyebrow">06 · Components</span>
+      <h2 id="h-comp">Live, as on the site</h2>
+      <div class="stage on-cream">
+        <a class="btn btn-primary" href="#components">Book a call <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="btn btn-secondary" href="#components">See our work</a>
+        <a class="txtlink" href="#components">All solutions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="eyepill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F7B55" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-4.9 3.6L16.8 20 12 16.4 7.2 20l1.7-6.4L4 10l6.1-1.2z"/></svg>AI-first software and solutions</span>
+        <span class="tag">Knowledge assistants</span>
+        <a class="pb" href="https://talkcaptain.com"><span>Powered by</span><img src="partners/talkcaptain.svg" alt="TalkCaptain"></a>
+      </div>
+      <div class="stage on-white" style="align-items:stretch">
+        <a class="card" href="#components">
+          <span class="itile" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>
+          <b style="margin-top:10px">AI agents for calls and chat</b>
+          <small>Answer every enquiry, qualify it and book the next step, at any hour.</small>
+          <span class="txtlink" style="margin-top:8px;color:#121317">Learn more →</span>
+        </a>
+        <div class="case">
+          <span class="k">Insurance · India</span>
+          <span class="t">A claims call-centre CRM for Reliance General Insurance</span>
+          <span><span class="n">2.5M+</span> farmer records</span>
+          <span style="color:#121317">“Solid delivery when we needed it most.”</span>
+          <span style="font-size:12.5px;color:#6A6D74">Dinkar Kumar, Project Lead</span>
+        </div>
+        <div class="stat" style="align-self:center;padding:0 12px"><b>12+</b><span>industries</span></div>
+      </div>
+      <div class="stage on-ink" style="align-items:stretch">
+        <a class="ptile" href="https://talkcaptain.com"><img src="partners/talkcaptain.svg" alt="TalkCaptain"><span>AI voice and chat agents that answer, qualify and book.</span><span style="font-size:13px;color:rgba(255,255,255,.45)">talkcaptain.com</span></a>
+        <div style="display:grid;gap:14px;align-content:center;min-width:0">
+          <a class="btn btn-primary" href="#components">Plan your solution</a>
+          <a class="btn btn-dark2" href="#components">Book a 30-minute call</a>
+        </div>
+      </div>
+      <div class="stage on-white" style="box-shadow:inset 0 0 0 1px #E6E3DC">
+        <form class="field" onsubmit="event.preventDefault()"><label for="ds-email" style="position:absolute;left:-9999px">Email address</label><input id="ds-email" type="email" placeholder="you@company.com"><button class="btn btn-primary" type="submit" style="background:#121317">Subscribe</button></form>
+      </div>
+      <p class="doc">Every component, its anatomy, states and source file (buttons, links, cards, project covers, badges, navigation, footer, forms, testimonials, blog blocks, Clara): <a href="components/components.md">components/components.md</a>.</p>
+    </section>
+
+    <section id="motion" aria-labelledby="h-motion">
+      <span class="eyebrow">07 · Motion</span>
+      <h2 id="h-motion">Soft, short and human</h2>
+      <p>Motion confirms what you did and gives the brand moments some life. Content is never hidden waiting for an animation, and reduced motion turns it all off.</p>
+      <div class="grid-2">
+        <div class="stage on-ink" style="justify-content:center;flex-direction:column;gap:18px">
+          <svg class="demo-mark" viewBox="-26 -8 116 116" aria-label="The mark's half turn"><g class="turn"><path class="tp" fill="#8FDDB5" d="M64.22 43.119L64.22 2.84A2.752 2.752 0 0 0 61.292 0.094A45.872 45.872 0 0 0 18.442 42.944A2.752 2.752 0 0 0 21.189 45.872L61.468 45.872A2.752 2.752 0 0 0 64.22 43.119Z"/><path class="bp" fill="#8FDDB5" d="M-0 56.881L0 97.16A2.752 2.752 0 0 0 2.928 99.906A45.872 45.872 0 0 0 45.778 57.056A2.752 2.752 0 0 0 43.031 54.128L2.752 54.128A2.752 2.752 0 0 0 -0 56.881Z"/></g></svg>
+          <span class="ripple" style="color:#F6F5F1;font-size:30px;font-weight:500;letter-spacing:-0.03em" aria-label="Softechinfra"><span style="--i:0">S</span><span style="--i:1">o</span><span style="--i:2">f</span><span style="--i:3">t</span><span style="--i:4">e</span><span style="--i:5">c</span><span style="--i:6">h</span><span style="--i:7">i</span><span style="--i:8">n</span><span style="--i:9">f</span><span style="--i:10">r</span><span style="--i:11">a</span></span>
+          <span style="color:rgba(255,255,255,.5);font-size:13px">The turn and the ripple (sped up here; 7 s on the site)</span>
+        </div>
+        <div class="stage on-cream" style="flex-direction:column;justify-content:center;gap:12px">
+          <div class="rise panel" style="background:#fff;border-color:#E6E3DC;color:#4A4D55;width:min(100%,280px)"><b style="color:#121317;font-weight:500">Scroll reveal</b><br><span style="font-size:14px">Fade and rise 14 px over 700 ms, ease-out.</span></div>
+          <span style="color:#6A6D74;font-size:13px">Hover the cards and buttons above: a 3 px lift, a ring and an arrow nudge.</span>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="row"><div class="meta">ease-out</div><div class="sample mono">cubic-bezier(0.22, 1, 0.36, 1) · most motion, 200–700 ms</div></div>
+        <div class="row"><div class="meta">ease-spring</div><div class="sample mono">cubic-bezier(0.2, 1.25, 0.35, 1) · the logo’s quarters settling</div></div>
+        <div class="row"><div class="meta">ease-turn</div><div class="sample mono">cubic-bezier(0.65, 0, 0.35, 1) · the mark’s half turn</div></div>
+      </div>
+      <p class="doc">Principles, timings and every pattern: <a href="motion/motion.md">motion/motion.md</a>.</p>
+    </section>
+
+    <section id="imagery" aria-labelledby="h-img">
+      <span class="eyebrow">08 · Icons and imagery</span>
+      <h2 id="h-img">Real proof is the visual</h2>
+      <p>Lucide icons at stroke 1.75 in Evergreen tiles. Real product screens in device frames, client logos in grey, real numbers, real people. The Turn’s quarter-circles are the only decorative shape. No stock photos, AI people, 3D blobs or gradient washes.</p>
+      <p class="doc">Icon list and imagery rules: <a href="icons-and-imagery/icons-and-imagery.md">icons-and-imagery/icons-and-imagery.md</a>.</p>
+    </section>
+
+    <section id="templates" aria-labelledby="h-tpl">
+      <span class="eyebrow">09 · Templates</span>
+      <h2 id="h-tpl">Share image, banner and avatar</h2>
+      <div class="grid-2">
+        <div class="tile"><div class="art on-sand" style="height:auto;padding:16px"><img src="templates/share-image.png" alt="Default share image" style="border-radius:8px"></div><div class="cap"><b>Share image, 1200 × 630</b><span class="mono">templates/share-image.png · .html</span></div></div>
+        <div class="tile"><div class="art on-sand" style="height:auto;padding:16px"><img src="templates/linkedin-banner.png" alt="LinkedIn banner" style="border-radius:8px"></div><div class="cap"><b>LinkedIn banner, 1584 × 396</b><span class="mono">templates/linkedin-banner.png · .html</span></div></div>
+        <div class="tile"><div class="art on-sand"><img src="templates/social-avatar-1024.png" alt="Social avatar" style="height:110px;border-radius:50%"></div><div class="cap"><b>Profile picture, 1024 × 1024</b><span class="mono">templates/social-avatar-1024.png</span></div></div>
+        <div class="tile"><div class="art on-white" style="justify-items:start;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.45;color:#121317"><span><b>Your Name</b><br><span style="color:#6A6D74">Role, Softechinfra</span><br><img src="logo/svg/softechinfra-logo.svg" alt="" style="height:16px;margin:8px 0"><br><span style="color:#0F7B55">softechinfra.com</span></span></div><div class="cap"><b>Email signature</b><span class="mono">templates/email-signature.html</span></div></div>
+        <div class="tile"><div class="art on-sand" style="height:auto;padding:16px"><img src="templates/email/preview.png" alt="Email template" style="border-radius:8px;max-height:320px;object-fit:cover;object-position:top"></div><div class="cap"><b>Email template</b><span class="mono">templates/email/softechinfra-email.html</span></div></div>
+        <div class="tile"><div class="art on-sand" style="height:auto;padding:16px"><img src="templates/video-background/softechinfra-call-dark.png" alt="Video-call background" style="border-radius:8px"></div><div class="cap"><b>Video-call backgrounds, 1920 × 1080</b><span class="mono">templates/video-background/ (dark, light, green)</span></div></div>
+      </div>
+      <p class="doc">How to make page-specific share images: <a href="templates/README.md">templates/README.md</a>.</p>
+    </section>
+
+    <section id="files" aria-labelledby="h-files">
+      <span class="eyebrow">10 · Files</span>
+      <h2 id="h-files">What’s in this folder</h2>
+      <ul class="files">
+        <li><a href="README.md">README.md</a>: start here</li>
+        <li><a href="brand/">brand/</a>: guidelines, voice and copy</li>
+        <li><a href="logo/">logo/</a>: SVG, PNG, favicons and app icons</li>
+        <li><a href="color/color.md">color/</a>: palette, roles, contrast</li>
+        <li><a href="typography/typography.md">typography/</a>: fonts and scale</li>
+        <li><a href="tokens/">tokens/</a>: JSON, CSS, Tailwind preset</li>
+        <li><a href="layout/layout.md">layout/</a>: grid, spacing, shape</li>
+        <li><a href="components/components.md">components/</a>: every component</li>
+        <li><a href="motion/motion.md">motion/</a>: timings and patterns</li>
+        <li><a href="icons-and-imagery/icons-and-imagery.md">icons-and-imagery/</a></li>
+        <li><a href="templates/">templates/</a>: share image, banner, avatar, signature, email template, video-call backgrounds</li>
+        <li><a href="partners/">partners/</a>: TalkCaptain and TalkDrill logos</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="end">Softechinfra design system v1.0, 6 October 2026. It matches softechinfra.com as live on that date.</footer>
+</div>
+</body>
+</html>

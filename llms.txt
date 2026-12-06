@@ -1,0 +1,41 @@
+# Softechinfra kit
+
+> The brand, writing system, documentation system, product UI kit and video system of Softechinfra, a software and AI company founded in India in 2017 with clients in six countries. Start with AGENTS.md (the rules that always apply), then CONTEXT.md (which files to load for a task). Facts about the company come only from design-system/brand/brand-guidelines.md.
+
+## Start here
+
+- [AGENTS.md](AGENTS.md): the rules that always apply and the folder map
+- [CONTEXT.md](CONTEXT.md): task routing, which files to load for which job
+- [agents/instructions.md](agents/instructions.md): a system prompt for any chat assistant
+- [agents/bundle/01-core.md](agents/bundle/01-core.md): the rules, brand, voice and No slop guide in one file
+
+## Brand
+
+- [Brand guidelines and the facts table](design-system/brand/brand-guidelines.md)
+- [Voice and copy](design-system/brand/voice-and-copy.md)
+- [Brand system overview](design-system/README.md): logo, colour, type, tokens, layout, components, motion, templates
+- [A4 documents](design-system/documents/README.md): letters, proposals, guides, release notes, SOPs, and the PDF command
+
+## Writing
+
+- [Writing routing](writing/CONTEXT.md)
+- [No slop](writing/no-slop.md): what machine-made writing looks like and what to write instead
+- [Mechanics](writing/mechanics.md): spelling, numbers, money, dates
+- [Review checklist](writing/review.md)
+
+## Documentation
+
+- [Documentation routing](documentation/CONTEXT.md)
+- [Principles](documentation/principles.md) and [document types](documentation/doc-types.md)
+- [Diagrams and the Mermaid brand theme](documentation/diagrams.md)
+
+## Product UI and video
+
+- [Product UI kit](product-ui-kit/README.md) and [every part's props](product-ui-kit/docs/parts.md)
+- [Video system](video/README.md)
+
+## Optional
+
+- [Workspaces](workspaces/CONTEXT.md): staged pipelines for writing, documents, video, demos and design
+- [Recipes](agents/recipes.md): prompts for common jobs
+- [Licence](LICENSE.md)

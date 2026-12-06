@@ -1,0 +1,4 @@
+node_modules/
+.frames/
+# ProRes overlays are large (about 20 MB for 6 s): render them when you need them with --alpha
+renders/*-alpha.mov

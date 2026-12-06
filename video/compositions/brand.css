@@ -1,0 +1,143 @@
+/* The brand for video: Softechinfra's tokens (design-system/tokens/tokens.css), Host Grotesk, type sizes for
+   1080p frames, safe areas per size, and the motion vocabulary every composition uses. Timings are set per element
+   with CSS variables, in seconds: --s (when its scene starts), --d (a stagger inside the scene), --e (when the
+   scene ends). The renderer pauses every animation and steps it to each frame, so only CSS animations and the
+   Web Animations API move things: no requestAnimationFrame loops, no timers. */
+
+@font-face {
+  font-family: "Host Grotesk";
+  font-weight: 300 800;
+  src: url("../../design-system/fonts/HostGrotesk-latin.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Host Grotesk";
+  font-weight: 300 800;
+  src: url("../../design-system/fonts/HostGrotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Colour: Evergreen is the only accent; mint only on dark */
+  --evergreen: #0F7B55;
+  --evergreen-deep: #0A4F37;
+  --evergreen-soft: #E3F2EA;
+  --mint: #8FDDB5;
+  --canvas: #F6F5F1;
+  --sand: #EFEDE8;
+  --surface: #FFFFFF;
+  --line: #E6E3DC;
+  --line-strong: #CFCAC0;
+  --ink: #121317;
+  --body: #4A4D55;
+  --muted: #6A6D74;
+  --dark-body: rgba(255, 255, 255, 0.68);
+  --dark-line: rgba(255, 255, 255, 0.12);
+
+  /* Motion: the brand's three easings */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.2, 1.25, 0.35, 1);
+  --ease-turn: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Type for 1080p, landscape (16:9). Weights: 500 headings and figures, 400 text; never 700 */
+  --t-display: 112px;
+  --t-headline: 84px;
+  --t-title: 60px;
+  --t-lead: 42px;
+  --t-label: 30px;
+  --t-kicker: 26px;
+
+  /* Safe area: keep words and logos inside */
+  --safe-x: 120px;
+  --safe-top: 96px;
+  --safe-bottom: 96px;
+}
+/* Portrait (Reels, Shorts, Stories): bigger type for a phone, and room for the app's own buttons and captions */
+html[data-size="9x16"] {
+  --t-display: 104px;
+  --t-headline: 84px;
+  --t-title: 60px;
+  --t-lead: 44px;
+  --t-label: 32px;
+  --t-kicker: 28px;
+  --safe-x: 80px;
+  --safe-top: 240px;
+  --safe-bottom: 400px;
+}
+html[data-size="1x1"],
+html[data-size="4x5"] {
+  --t-display: 92px;
+  --t-headline: 68px;
+  --t-title: 52px;
+  --t-lead: 38px;
+  --t-label: 28px;
+  --t-kicker: 24px;
+  --safe-x: 88px;
+  --safe-top: 88px;
+  --safe-bottom: 96px;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Host Grotesk", Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+  font-feature-settings: "kern", "liga";
+}
+html[data-theme="dark"], html[data-theme="dark"] body { background: var(--ink); color: #fff; }
+html[data-alpha], html[data-alpha] body { background: transparent !important; }
+
+/* Type */
+.display { font-size: var(--t-display); line-height: 1.02; letter-spacing: -0.045em; font-weight: 500; margin: 0; text-wrap: balance; }
+.headline { font-size: var(--t-headline); line-height: 1.05; letter-spacing: -0.035em; font-weight: 500; margin: 0; text-wrap: balance; }
+.title { font-size: var(--t-title); line-height: 1.1; letter-spacing: -0.025em; font-weight: 500; margin: 0; text-wrap: balance; }
+.lead { font-size: var(--t-lead); line-height: 1.35; letter-spacing: -0.01em; color: var(--body); margin: 0; text-wrap: pretty; }
+.label { font-size: var(--t-label); line-height: 1.3; font-weight: 500; }
+.kicker { font-size: var(--t-kicker); line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--evergreen); margin: 0; }
+html[data-theme="dark"] .kicker { color: var(--mint); }
+html[data-theme="dark"] .lead { color: var(--dark-body); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* The stage and its scenes: every scene fills the frame inside the safe area */
+.stage { position: absolute; inset: 0; }
+.scene {
+  position: absolute;
+  inset: var(--safe-top) var(--safe-x) var(--safe-bottom);
+  animation: scene-out 450ms var(--ease-out) calc(var(--e, 9999) * 1s - 450ms) forwards;
+}
+@keyframes scene-out { to { opacity: 0; transform: translateY(-10px); } }
+
+/* Entrances. Every one keeps its start state until its time (fill both), so nothing flashes early */
+.rise { animation: rise 700ms var(--ease-out) calc(var(--s, 0) * 1s + var(--d, 0) * 1ms) both; }
+.fade { animation: fade 600ms var(--ease-out) calc(var(--s, 0) * 1s + var(--d, 0) * 1ms) both; }
+.settle { animation: settle 900ms var(--ease-out) calc(var(--s, 0) * 1s + var(--d, 0) * 1ms) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes settle { from { opacity: 0; transform: translateY(24px) scale(0.985); } }
+
+/* The logo intro, exactly as on the site's header (globals.css .lk-intro), in the SVG's own units */
+.logo { display: block; overflow: visible; }
+.logo .q1 { transform-box: fill-box; transform-origin: 100% 100%; animation: lk-turn 850ms var(--ease-spring) calc(var(--s, 0) * 1s + 150ms) both; }
+.logo .q2 { transform-box: fill-box; transform-origin: 0 0; animation: lk-turn 850ms var(--ease-spring) calc(var(--s, 0) * 1s + 300ms) both; }
+.logo .name { animation: lk-word 600ms var(--ease-out) calc(var(--s, 0) * 1s + 620ms) both; }
+@keyframes lk-turn { 0% { transform: rotate(-90deg) scale(0.55); opacity: 0; } 45% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes lk-word { from { opacity: 0; transform: translateX(-160px); } to { opacity: 1; transform: none; } }
+
+/* The mark's half turn: it lands on itself (point symmetry). Set --turn to the second it starts */
+.logo.turns .mark { transform-box: fill-box; transform-origin: 50% 50%; animation: half-turn 1500ms var(--ease-turn) calc(var(--turn) * 1s) both; }
+@keyframes half-turn { from { transform: rotate(0); } to { transform: rotate(180deg); } }
+
+/* Honest demos: anything made up on screen carries this label, in the kit's own style */
+.sample {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  padding: 0.32em 0.8em; border-radius: 999px;
+  background: var(--surface); box-shadow: 0 0 0 1.5px var(--line-strong);
+  color: var(--body); font-size: var(--t-kicker); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1;
+}
+.sample::before { content: ""; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--muted); }

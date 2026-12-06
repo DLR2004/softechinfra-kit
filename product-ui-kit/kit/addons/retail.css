@@ -1,0 +1,19 @@
+/* Add-on: retail and commerce semantics. Import after theme.css only in a shop demo:
+     @import "./kit/addons/retail.css";
+   Industry colours live in add-ons so the core stays general. Deal is a generic sale orange. If the demo's accent is
+   red or orange, set --sx-deal to a pink (#C2255C, soft #FDEAF1, ink #A01D4C) so a deal never looks like the brand. */
+:root {
+  --sx-deal: #D9480F;
+  --sx-deal-soft: #FFF0E6;
+  --sx-deal-ink: #A8380A;
+  --sx-rating: #E8A317; /* stars only, never text: it is under 3:1 on white */
+  --sx-in-stock: var(--sx-success);
+}
+
+@theme inline {
+  --color-deal: var(--sx-deal);
+  --color-deal-soft: var(--sx-deal-soft);
+  --color-deal-ink: var(--sx-deal-ink);
+  --color-rating: var(--sx-rating);
+  --color-in-stock: var(--sx-in-stock);
+}

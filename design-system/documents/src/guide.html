@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Softechinfra guide</title>
+<!-- Softechinfra user guide, handbook or report (A4, multi-page): a full-bleed cover, a contents page,
+     then chapters that each start on a new page, a glossary and an appendix.
+     Keep the structure, replace every [BRACKET] (or delete the line), add or remove chapters as needed.
+     Contents: the page numbers are typed by hand. Make the PDF, read the page each chapter starts on
+     in the footer, and correct the numbers before you send it.
+     Screens: put the image inside <div class="frame"> as <img src="…" alt="…">, or keep the placeholder.
+     Crop each screenshot to the part the step is about: a whole screen at text width is about
+     110 mm tall and usually ends up alone on a page.
+     Add <span class="tag">Sample</span> to the caption whenever the screen shows made-up data.
+     Make the PDF: sh pdf.sh guide.html guide.pdf (in this skill's documents/ folder). -->
+<style>
+{{CSS}}
+/* The label at the top right of every page after the cover */
+@page { @top-right { content: "[Product] user guide"; } }
+</style>
+</head>
+<body>
+
+<!-- COVER: edit the type, title, subtitle and the three meta lines below -->
+<section class="cover">
+  {{LOGO_SVG}}
+  {{BIGMARK_SVG}}
+  <div class="titles">
+    <div class="doc-type">[User guide]</div>
+    <h1>[Product name]: [the job this guide helps with]</h1>
+    <p class="subtitle">[One sentence on who this guide is for and what they can do after reading it.]</p>
+  </div>
+  <div class="meta">
+    <div><span>For</span><b>[Who reads it: front desk staff, administrators]</b></div>
+    <div><span>Version</span><b>[Guide 1.0, for [Product] [2.4]]</b></div>
+    <div><span>Date</span><b>[6 December 2026]</b></div>
+  </div>
+</section>
+
+<!-- CONTENT STARTS -->
+<span class="label">Contents</span>
+<ol class="toc">
+  <li><span class="n">01</span><span class="t">[Getting started]<small>[One line on what the chapter covers]</small></span><span class="p">[3]</span></li>
+  <li><span class="n">02</span><span class="t">[The main task]<small>[One line on what the chapter covers]</small></span><span class="p">[4]</span></li>
+  <li><span class="n">03</span><span class="t">[A second task]<small>[One line on what the chapter covers]</small></span><span class="p">[5]</span></li>
+  <li><span class="n">04</span><span class="t">[When something goes wrong]<small>[One line on what the chapter covers]</small></span><span class="p">[6]</span></li>
+  <li><span class="n">A</span><span class="t">Glossary and appendix<small>[Terms, shortcuts and who to contact]</small></span><span class="p">[7]</span></li>
+</ol>
+
+<h2>About this guide</h2>
+<p class="lead">[Two sentences: who this guide is for, what it covers, and what it leaves out.]</p>
+<div class="two-col">
+  <div>
+    <h3>How it's set out</h3>
+    <p>[Each chapter starts with what you'll do, then the steps in order. Numbered steps are a sequence; do them in that order.]</p>
+  </div>
+  <div>
+    <h3>What the marks mean</h3>
+    <ul>
+      <li><strong>Note:</strong> [something useful to know]</li>
+      <li><strong>Warning:</strong> [something that could lose data or time]</li>
+      <li><span class="kbd">Ctrl</span> <span class="kbd">K</span> [a key or shortcut]</li>
+      <li><span class="tag">Sample</span> [a screen with made-up data]</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CHAPTER: copy this whole <section> for each chapter -->
+<section class="chapter">
+  <span class="chapter-no">01</span>
+  <h1>[Getting started]</h1>
+  <p class="lead">[One or two sentences: what the reader will be able to do at the end of this chapter.]</p>
+
+  <h2><span class="n">1.1</span>[What you need]</h2>
+  <ul>
+    <li>[An account with the right role]</li>
+    <li>[A supported browser or the app on a phone]</li>
+    <li>[Anything to have to hand, such as a list or a code]</li>
+  </ul>
+
+  <h2><span class="n">1.2</span>[Sign in for the first time]</h2>
+  <ol class="steps">
+    <li><div><strong>[Open the sign-in page]</strong><br>[Where to find it.]</div></li>
+    <li><div><strong>[Enter your details]</strong><br>[What to type and where it came from.]<span class="result">[Result: what the reader sees when it worked.]</span></div></li>
+    <li><div><strong>[Choose your role]</strong><br>[What each choice changes.]</div></li>
+  </ol>
+
+  <figure class="figure">
+    <div class="frame"><div class="placeholder">[Screenshot: the screen the reader sees after signing in]</div></div>
+    <figcaption><b>Figure 1.1</b>[What the screen shows, in one sentence.]<span class="tag">Sample</span></figcaption>
+  </figure>
+
+  <div class="callout note"><span class="callout-label">Note</span><p>[Something useful to know at this point, such as where to get an account.]</p></div>
+</section>
+
+<section class="chapter">
+  <span class="chapter-no">02</span>
+  <h1>[The main task]</h1>
+  <p class="lead">[What this task is for and when the reader does it.]</p>
+
+  <h2><span class="n">2.1</span>[Do the task]</h2>
+  <ol class="steps">
+    <li><div><strong>[First action]</strong><br>[Detail, with the button or field named as it appears on screen.]</div></li>
+    <li><div><strong>[Second action]</strong><br>[Detail.]</div></li>
+    <li><div><strong>[Third action]</strong><br>[Detail.]<span class="result">[Result: what confirms it worked.]</span></div></li>
+  </ol>
+
+  <div class="callout warning"><span class="callout-label">Warning</span><p>[What could go wrong, what it costs, and how to avoid it.]</p></div>
+
+  <h2><span class="n">2.2</span>[What each state means]</h2>
+  <table class="keep">
+    <thead><tr><th>[State]</th><th>[What it means]</th><th>[What to do]</th></tr></thead>
+    <tbody>
+      <tr><td>[State one]</td><td>[Meaning]</td><td>[Action]</td></tr>
+      <tr><td>[State two]</td><td>[Meaning]</td><td>[Action]</td></tr>
+      <tr><td>[State three]</td><td>[Meaning]</td><td>[Action]</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter">
+  <span class="chapter-no">03</span>
+  <h1>[A second task]</h1>
+  <p class="lead">[What this task is for and when the reader does it.]</p>
+
+  <div class="two-col">
+    <div>
+      <ol class="steps">
+        <li><div><strong>[First action]</strong><br>[Detail.]</div></li>
+        <li><div><strong>[Second action]</strong><br>[Detail.]</div></li>
+        <li><div><strong>[Third action]</strong><br>[Detail.]</div></li>
+      </ol>
+    </div>
+    <figure class="figure">
+      <div class="frame phone"><div class="placeholder">[Phone screenshot]</div></div>
+      <figcaption><b>Figure 3.1</b>[What the phone screen shows.]<span class="tag">Sample</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter">
+  <span class="chapter-no">04</span>
+  <h1>[When something goes wrong]</h1>
+  <p class="lead">[The common problems, what causes them and the fix. If none of these help, the appendix says who to contact.]</p>
+  <table>
+    <thead><tr><th>[Problem]</th><th>[Likely cause]</th><th>[Fix]</th></tr></thead>
+    <tbody>
+      <tr><td>[What the reader sees]</td><td>[Why]</td><td>[What to do]</td></tr>
+      <tr><td>[What the reader sees]</td><td>[Why]</td><td>[What to do]</td></tr>
+      <tr><td>[What the reader sees]</td><td>[Why]</td><td>[What to do]</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter">
+  <span class="chapter-no">A</span>
+  <h1>Glossary and appendix</h1>
+
+  <h2>Glossary</h2>
+  <dl class="glossary">
+    <dt>[Term]</dt><dd>[What it means in this product, in one or two plain sentences.]</dd>
+    <dt>[Term]</dt><dd>[Meaning.]</dd>
+    <dt>[Term]</dt><dd>[Meaning.]</dd>
+  </dl>
+
+  <h2>Keyboard shortcuts</h2>
+  <table class="keep">
+    <thead><tr><th>Keys</th><th>What they do</th></tr></thead>
+    <tbody>
+      <tr><td><span class="kbd">[Ctrl]</span> <span class="kbd">[K]</span></td><td>[Action]</td></tr>
+      <tr><td><span class="kbd">[Esc]</span></td><td>[Action]</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Getting help</h2>
+  <div class="panel keep">
+    <strong>[Team or person]</strong>, [what they help with]<br>
+    <span class="muted">[Email] · [Phone or chat] · [Hours, with the time zone]</span>
+  </div>
+</section>
+<!-- CONTENT ENDS -->
+
+</body>
+</html>

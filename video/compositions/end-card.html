@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB" data-duration="5">
+<head>
+<meta charset="utf-8">
+<title>End card</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Params: line (one sentence), url, cta (optional button text, e.g. "Book a call"), theme (dark or light),
+     turn (true: the mark's half turn after the line lands), duration (default 5) */
+  .scene { display: grid; place-content: center; justify-items: center; gap: 44px; text-align: center; animation: none; }
+  .logo { height: 120px; width: auto; }
+  .line { font-size: 52px; line-height: 1.2; letter-spacing: -0.02em; margin: 8px 0 0; max-width: 1300px; text-wrap: balance; color: var(--body); }
+  .url { font-size: var(--t-label); font-weight: 500; color: var(--evergreen); }
+  .cta { display: inline-flex; align-items: center; height: 84px; padding: 0 44px; border-radius: 999px;
+    background: var(--evergreen); color: #fff; font-size: 34px; font-weight: 500; }
+  html[data-theme="dark"] .line { color: rgba(255, 255, 255, 0.82); }
+  html[data-theme="dark"] .url { color: var(--mint); }
+  html[data-theme="dark"] .cta { background: var(--mint); color: var(--ink); }
+  html[data-size="9x16"] .logo { height: 100px; }
+  html[data-size="9x16"] .line { max-width: 860px; font-size: 54px; }
+  html[data-size="1x1"] .logo, html[data-size="4x5"] .logo { height: 92px; }
+  html[data-size="1x1"] .line, html[data-size="4x5"] .line { font-size: 44px; max-width: 860px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script type="module">
+  import { setup, esc } from './kit.js'
+  setup({ line: 'We design, build and run software and AI.', url: 'softechinfra.com', cta: '', theme: 'dark', turn: true, duration: 5 }, async ({ params, logo, root }) => {
+    const dur = Number(params.duration)
+    root.dataset.duration = dur
+    const turn = params.turn && dur >= 5 // the turn needs room: it ends 1.5 s before the last frame
+    document.getElementById('stage').innerHTML = `
+      <section class="scene" style="--s:0.3; --turn:${dur - 3}">
+        ${await logo({ theme: params.theme === 'light' ? 'light' : 'dark', className: turn ? 'turns' : '' })}
+        ${params.line ? `<p class="line rise" style="--d:1250">${esc(params.line)}</p>` : ''}
+        ${params.cta ? `<span class="cta rise" style="--d:1450">${esc(params.cta)}</span>` : ''}
+        ${params.url ? `<span class="url rise" style="--d:${params.cta ? 1600 : 1500}">${esc(params.url)}</span>` : ''}
+      </section>`
+  })
+</script>
+</body>
+</html>

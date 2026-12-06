@@ -1,0 +1,10 @@
+{
+  "backdrop": "../assets/screens/clinic-evergreen.png",
+  "style": "dark",
+  "position": "bottom",
+  "cues": [
+    { "start": 0.4, "end": 3.4, "text": "This is the clinic sample from our product UI kit." },
+    { "start": 3.6, "end": 6.6, "text": "Every name and figure on it is made up, and labelled Sample." },
+    { "start": 6.8, "end": 9.8, "text": "Change the accent and the whole screen follows." }
+  ]
+}

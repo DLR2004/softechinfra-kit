@@ -1,0 +1,16 @@
+node_modules/
+.next/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Workspace outputs are working files: keep only the folders
+workspaces/*/stages/*/output/*
+!workspaces/*/stages/*/output/.gitkeep
+workspaces/*/_archive/
+
+# Video frames and scratch renders
+video/frames/
+video/.cache/

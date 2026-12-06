@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>SOP-014 Releasing an update to Softech Clinic (sample)</title>
+<!-- A filled-in example of templates/sop.html, built to examples/sop-sample.pdf.
+     Softech Clinic is the product UI kit's made-up sample product: every role, time, threshold and
+     reference here is a sample. -->
+<style>
+{{CSS}}
+@page { @top-right { content: "SOP-014 · Releasing an update · Sample"; } }
+</style>
+</head>
+<body>
+
+<!-- CONTENT STARTS -->
+<header class="doc-head">
+  <span class="label">Standard operating procedure · SOP-014 · Sample</span>
+  <h1>Releasing an update to Softech Clinic</h1>
+  <p class="summary">How a planned update goes live without interrupting a clinic's day, and how to undo it if it goes wrong.</p>
+  <div class="meta-row" style="--cols:5">
+    <div><span>Owner</span><b>Release lead</b></div>
+    <div><span>Approved by</span><b>Head of engineering</b></div>
+    <div><span>Version</span><b><span class="version">1.2</span></b></div>
+    <div><span>In use from</span><b>6 Dec 2026</b></div>
+    <div><span>Next review</span><b>6 Jun 2027</b></div>
+  </div>
+</header>
+
+<h2><span class="n">01</span>Purpose</h2>
+<p>A release that fails at 09:00 stops a front desk checking people in. This procedure keeps releases outside clinic hours, tested on a copy first, and quick to undo, so a clinic's day never depends on an update going well.</p>
+
+<h2><span class="n">02</span>Scope</h2>
+<div class="two-col">
+  <div>
+    <h3>Covers</h3>
+    <ul>
+      <li>Planned releases of the Softech Clinic web and phone apps</li>
+      <li>Database changes that ship with a release</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Doesn't cover</h3>
+    <ul>
+      <li>Urgent security fixes, which follow SOP-015</li>
+      <li>Changes a clinic makes in its own Settings</li>
+    </ul>
+  </div>
+</div>
+
+<h2><span class="n">03</span>Roles</h2>
+<table class="raci keep">
+  <thead><tr><th>Task</th><th>Release lead</th><th>Engineer</th><th>Tester</th><th>Support lead</th></tr></thead>
+  <tbody>
+    <tr><td>Approve the release</td><td><b>A</b></td><td>C</td><td>C</td><td>I</td></tr>
+    <tr><td>Back up the data</td><td><b>A</b></td><td>R</td><td></td><td></td></tr>
+    <tr><td>Deploy to staging and live</td><td><b>A</b></td><td>R</td><td>I</td><td>I</td></tr>
+    <tr><td>Check the live app</td><td>I</td><td>C</td><td><b>A</b></td><td></td></tr>
+    <tr><td>Tell the clinics</td><td>C</td><td></td><td></td><td><b>A</b></td></tr>
+  </tbody>
+</table>
+<p class="table-note">R does the work. A owns the outcome and signs it off (one per task). C is asked before. I is told after. Where a role is A with no R, they do the work themselves.</p>
+
+<h2><span class="n">04</span>Before you start</h2>
+<ul class="checklist">
+  <li>The release is approved in the release ticket, with the version number and the release notes attached</li>
+  <li>Every check passed on staging in the last 24 hours</li>
+  <li>Clinics were told at least two working days ahead, with the time window</li>
+  <li>The window is booked: 20:00 to 22:00 IST, on a day that isn't a public holiday</li>
+  <li>The engineer and the tester are both available for the whole window</li>
+</ul>
+
+<h2><span class="n">05</span>Procedure</h2>
+<ol class="steps check">
+  <li><div><strong>Freeze changes</strong><span class="who">Who: release lead</span><br>Post "Release 2.4.0 starting, no merges until it's done" in the team channel.</div></li>
+  <li><div><strong>Back up the database</strong><span class="who">Who: engineer</span><br>Start a manual backup from the hosting console and wait for it to finish.<span class="result">Expected: the backup is listed with today's time, and its size is within 10% of yesterday's.</span></div></li>
+  <li><div><strong>Deploy to staging and run the checks</strong><span class="who">Who: engineer</span><br>Deploy the release to staging, then run the full check suite.<span class="result">Expected: every check passes. If one fails, stop and fix it; don't release tonight.</span></div></li>
+  <li><div><strong>Deploy to live</strong><span class="who">Who: engineer</span><br>Deploy the same build to live. Watch the error rate on the monitoring page for 10 minutes.<span class="result">Expected: errors stay under 1% of requests.</span></div></li>
+  <li><div><strong>Check the live app</strong><span class="who">Who: tester</span><br>Sign in as the test front desk account, open Today, then book and cancel a test appointment.<span class="result">Expected: Settings, then About, shows 2.4.0, and the test booking appears and disappears.</span></div></li>
+  <li><div><strong>Close the release</strong><span class="who">Who: release lead, then support lead</span><br>Lift the freeze, mark the ticket done and send the release notes to the clinics.</div></li>
+</ol>
+
+<div class="callout warning"><span class="callout-label">Stop and roll back if</span><p>Sign-in fails, errors stay above 2% of requests for 10 minutes, or the live check fails twice. Don't try to fix forward inside the window.</p></div>
+
+<h2><span class="n">06</span>Rollback</h2>
+<ol class="steps check">
+  <li><div><strong>Say you're rolling back</strong><span class="who">Who: release lead</span><br>Post "Rolling back 2.4.0" in the team channel and tell the support lead.</div></li>
+  <li><div><strong>Redeploy the previous version</strong><span class="who">Who: engineer</span><br>Deploy 2.3.2 from the release history. Restore the backup from step 2 only if the release changed the database.<span class="result">Expected: Settings, then About, shows 2.3.2.</span></div></li>
+  <li><div><strong>Check it's back to normal</strong><span class="who">Who: tester</span><br>Repeat the live check from step 5.<span class="result">Expected: the check passes and errors are back under 1%.</span></div></li>
+  <li><div><strong>Record what happened</strong><span class="who">Who: release lead</span><br>Write what failed, when, and what was rolled back in the release ticket, before the end of the window.</div></li>
+</ol>
+
+<h2><span class="n">07</span>Escalation</h2>
+<table class="keep">
+  <thead><tr><th>Level</th><th>When</th><th>Who</th><th>How to reach them</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Any check fails</td><td>Release lead</td><td>Team channel</td></tr>
+    <tr><td>2</td><td>Not fixed or rolled back within 30 minutes</td><td>Head of engineering</td><td>Phone, then the team channel</td></tr>
+    <tr><td>3</td><td>Clinics may not be able to work at opening time</td><td>Support lead</td><td>Phone; they warn the clinics before 08:00 IST</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">08</span>Revision history</h2>
+<table class="revisions keep">
+  <thead><tr><th>Version</th><th>Date</th><th>Changed by</th><th>What changed</th></tr></thead>
+  <tbody>
+    <tr><td>1.0</td><td>14 Jul 2026</td><td>Release lead</td><td>First version</td></tr>
+    <tr><td>1.1</td><td>2 Sep 2026</td><td>Engineer</td><td>Backup size check added to step 2</td></tr>
+    <tr><td>1.2</td><td>6 Dec 2026</td><td>Release lead</td><td>Window moved to 20:00 to 22:00 IST; rollback limited to 30 minutes</td></tr>
+  </tbody>
+</table>
+<!-- CONTENT ENDS -->
+
+</body>
+</html>

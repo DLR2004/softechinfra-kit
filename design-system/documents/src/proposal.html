@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Softechinfra proposal</title>
+<!-- Softechinfra proposal or report (A4, multi-page): a full-bleed cover, then sections.
+     Keep the structure, replace every [BRACKET] (or delete the line), add or remove sections as the
+     document needs. The running header shows the label set in the @page rule just below.
+     Make the PDF: sh pdf.sh proposal.html proposal.pdf (in this skill's documents/ folder). -->
+<style>
+{{CSS}}
+/* The label at the top right of every page after the cover */
+@page { @top-right { content: "Proposal for [Client name]"; } }
+</style>
+</head>
+<body>
+
+<!-- COVER: edit the title, subtitle and the three meta lines below -->
+<section class="cover">
+  {{LOGO_SVG}}
+  {{BIGMARK_SVG}}
+  <div class="titles">
+    <div class="doc-type">Proposal</div>
+    <h1>[Title: what we'll build, in the client's words]</h1>
+    <p class="subtitle">[One sentence on the outcome the client wants.]</p>
+  </div>
+  <div class="meta">
+    <div><span>Prepared for</span><b>[Client name]</b></div>
+    <div><span>Prepared by</span><b>[Sender name], Softechinfra</b></div>
+    <div><span>Date</span><b>[20 November 2026]</b></div>
+  </div>
+</section>
+
+<!-- CONTENT STARTS -->
+<h2><span class="n">01</span>Summary</h2>
+<p class="lead">[Two or three sentences: the problem, what we'll do about it, and what the client gets. Someone who reads only this should know what they're agreeing to.]</p>
+
+<div class="stats" style="--cols:3">
+  <div class="stat"><b>[8 weeks]</b><span>[From kick-off to launch]</span></div>
+  <div class="stat"><b>[3 phases]</b><span>[Each ends with working software]</span></div>
+  <div class="stat"><b>[₹0,00,000]</b><span>[Total, excluding GST]</span></div>
+</div>
+
+<h2><span class="n">02</span>What you asked for</h2>
+<p>[Restate the request in the client's terms. List what's in scope.]</p>
+<ul>
+  <li>[Requirement one]</li>
+  <li>[Requirement two]</li>
+  <li>[Requirement three]</li>
+</ul>
+<div class="callout"><strong>Not included:</strong> [what's out of scope, so nobody is surprised later].</div>
+
+<h2><span class="n">03</span>How we'll do it</h2>
+<p>[The approach in plain words. Name the technology only where the client cares.]</p>
+<ol class="steps">
+  <li><div><strong>[Phase 1: Discovery and design]</strong><br>[What happens, what the client sees at the end.]</div></li>
+  <li><div><strong>[Phase 2: Build]</strong><br>[What happens, what the client sees at the end.]</div></li>
+  <li><div><strong>[Phase 3: Launch and run]</strong><br>[What happens, and how we support it after launch.]</div></li>
+</ol>
+
+<h2><span class="n">04</span>Timeline</h2>
+<table class="keep">
+  <thead><tr><th>Phase</th><th>What you get</th><th class="num">Weeks</th></tr></thead>
+  <tbody>
+    <tr><td>[Discovery and design]</td><td>[Clickable design of the main screens]</td><td class="num">[2]</td></tr>
+    <tr><td>[Build]</td><td>[Working software on a test link, every week]</td><td class="num">[5]</td></tr>
+    <tr><td>[Launch]</td><td>[Live site, handover, training]</td><td class="num">[1]</td></tr>
+    <tr class="total"><td>Total</td><td></td><td class="num">[8]</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">05</span>Investment</h2>
+<p>[State the currency once. For quotes outside India, show INR next to the local currency, with the rate and its date.]</p>
+<table class="keep">
+  <thead><tr><th>Item</th><th class="num">Amount (INR)</th></tr></thead>
+  <tbody>
+    <tr><td>[Phase 1: Discovery and design]</td><td class="num">[0,00,000]</td></tr>
+    <tr><td>[Phase 2: Build]</td><td class="num">[0,00,000]</td></tr>
+    <tr><td>[Phase 3: Launch and run]</td><td class="num">[0,00,000]</td></tr>
+    <tr class="total"><td>Total, excluding GST</td><td class="num">[₹0,00,000]</td></tr>
+  </tbody>
+</table>
+<p class="table-note">[Payment terms, for example 30% at kick-off, 40% when the build starts, 30% at launch. Say how long the price holds, for example 30 days from the date on the cover.]</p>
+
+<h2><span class="n">06</span>About Softechinfra</h2>
+<p>Softechinfra is a software and AI company, founded in India in 2017, with clients in six countries: India, the UK, the US, the UAE, Germany and France. We design the solution, build the software and the AI inside it, and keep it running. The people who design your solution are the people who build and support it.</p>
+<p class="muted small">[Optional: two or three relevant projects from the facts table in the brand guidelines, worded exactly as there. Delete this line if none fit.]</p>
+
+<h2><span class="n">07</span>Next steps</h2>
+<ol class="steps">
+  <li><div>[Reply to confirm the scope, or tell us what to change.]</div></li>
+  <li><div>[We send the agreement and the first invoice.]</div></li>
+  <li><div>[Kick-off call within a week of signing.]</div></li>
+</ol>
+<div class="panel keep">
+  <strong>[Sender name]</strong>, [Role], Softechinfra<br>
+  <span class="muted">contact@softechinfra.com · WhatsApp +91 98461 73905 · softechinfra.com</span>
+</div>
+<!-- CONTENT ENDS -->
+
+</body>
+</html>

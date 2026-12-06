@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB" data-duration="5">
+<head>
+<meta charset="utf-8">
+<title>Title card</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Params: kicker, title, sub (optional), theme (light or dark), duration (seconds, default 5) */
+  .scene { display: flex; flex-direction: column; justify-content: space-between; }
+  .top .logo { height: 60px; width: auto; }
+  .block { display: grid; gap: 28px; max-width: 1400px; padding-bottom: 40px; }
+  .block .lead { max-width: 1100px; }
+  html[data-size="9x16"] .scene { justify-content: flex-start; gap: 0; }
+  html[data-size="9x16"] .block { margin-top: auto; margin-bottom: auto; gap: 32px; }
+  html[data-size="9x16"] .top .logo { height: 64px; }
+  html[data-size="1x1"] .top .logo, html[data-size="4x5"] .top .logo { height: 52px; }
+  /* A short Evergreen rule draws in from the left, like the site's link underline */
+  .rule { width: 120px; height: 6px; border-radius: 3px; background: var(--evergreen); transform-origin: 0 50%;
+    animation: draw 700ms var(--ease-out) calc(var(--s, 0) * 1s + var(--d, 0) * 1ms) both; }
+  html[data-theme="dark"] .rule { background: var(--mint); }
+  @keyframes draw { from { transform: scaleX(0); } }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script type="module">
+  import { setup, esc } from './kit.js'
+  setup({ kicker: 'Softechinfra kit', title: 'Brand, product UI and documents, in one place', sub: '', theme: 'light', duration: 5 }, async ({ params, logo, root }) => {
+    const dur = Number(params.duration)
+    root.dataset.duration = dur
+    document.getElementById('stage').innerHTML = `
+      <section class="scene" style="--s:0; --e:${dur}">
+        <div class="top">${await logo({ theme: params.theme })}</div>
+        <div class="block">
+          <div class="rule" style="--d:250"></div>
+          ${params.kicker ? `<p class="kicker rise" style="--d:320">${esc(params.kicker)}</p>` : ''}
+          <h1 class="display rise" style="--d:420">${esc(params.title)}</h1>
+          ${params.sub ? `<p class="lead rise" style="--d:560">${esc(params.sub)}</p>` : ''}
+        </div>
+      </section>`
+  })
+</script>
+</body>
+</html>

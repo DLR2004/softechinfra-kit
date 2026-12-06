@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Softechinfra kit</title>
+<meta name="description" content="The brand, writing system, documentation system, product UI kit and video system of Softechinfra, for people and AI agents.">
+<link rel="icon" href="design-system/logo/svg/favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Host Grotesk"; font-weight: 300 800; src: url("design-system/fonts/HostGrotesk-latin.ttf") format("truetype"); }
+  @font-face { font-family: "Host Grotesk"; font-weight: 300 800; src: url("design-system/fonts/HostGrotesk-latin-ext.woff2") format("woff2"); unicode-range: U+0100-024F, U+20B9, U+1E00-1EFF; }
+  :root {
+    --evergreen: #0F7B55; --evergreen-deep: #0B5E41; --mint: #8FDDB5; --tint: #E3F2EA;
+    --cream: #F6F5F1; --white: #FFFFFF; --ink: #121317; --text: #34363C; --muted: #6A6D74;
+    --line: #E6E3DC; --line-strong: #CFCAC0;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--text); font: 400 16px/1.55 "Host Grotesk", Inter, Arial, sans-serif; }
+  a { color: inherit; }
+  img, video { max-width: 100%; display: block; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  h1, h2, h3 { color: var(--ink); font-weight: 500; text-wrap: balance; margin: 0; }
+  .label { font-size: 13px; letter-spacing: .04em; color: var(--evergreen); font-weight: 500; }
+
+  header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--cream) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  header.top img { height: 26px; width: auto; }
+  header.top .home { display: flex; align-items: center; min-height: 44px; }
+  nav.jump { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  nav.jump a { text-decoration: none; font-size: 14px; color: var(--text); padding: 8px 12px; border-radius: 999px; white-space: nowrap; transition: background .2s var(--ease); }
+  nav.jump a:hover { background: var(--white); }
+  @media (max-width: 760px) { nav.jump { display: none; } }
+
+  .hero { padding-top: 72px; padding-bottom: 40px; display: grid; grid-template-columns: 1fr; gap: 40px; }
+  .hero h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.04; letter-spacing: -0.035em; max-width: 14ch; }
+  .hero p.lead { font-size: clamp(17px, 2vw, 20px); max-width: 52ch; margin: 20px 0 0; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; height: 46px; padding: 0 22px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px; transition: background .2s var(--ease), box-shadow .2s var(--ease); }
+  .btn.primary { background: var(--evergreen); color: #fff; }
+  .btn.primary:hover { background: var(--evergreen-deep); }
+  .btn.quiet { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .btn.quiet:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .film { border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); background: var(--white); aspect-ratio: 16 / 9; }
+  .film video { width: 100%; height: 100%; object-fit: cover; }
+  .film-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+  section.areas { padding: 56px 0 24px; }
+  .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+  .section-head h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -0.025em; line-height: 1.1; }
+  .section-head p { margin: 0; max-width: 46ch; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .card { grid-column: span 6; background: var(--white); border-radius: 28px; box-shadow: 0 0 0 1px var(--line); padding: 8px; display: flex; flex-direction: column; text-decoration: none; transition: box-shadow .3s var(--ease), translate .3s var(--ease); min-width: 0; }
+  .card:hover { box-shadow: 0 0 0 1px var(--line-strong), 0 12px 32px -18px rgba(18,19,23,.25); translate: 0 -3px; }
+  .card.third { grid-column: span 4; }
+  .well { border-radius: 22px; background: var(--cream); aspect-ratio: 16 / 10; overflow: hidden; position: relative; }
+  .card .body { padding: 18px 16px 16px; display: grid; gap: 6px; }
+  .card h3 { font-size: 21px; letter-spacing: -0.01em; }
+  .card p { margin: 0; font-size: 15px; color: var(--text); }
+  .card .go { margin-top: 6px; font-size: 14px; color: var(--evergreen); font-weight: 500; }
+  .card .go::after { content: " →"; display: inline-block; transition: translate .3s var(--ease); }
+  .card:hover .go::after { translate: 3px 0; }
+  @media (max-width: 960px) { .card, .card.third { grid-column: span 12; } }
+  @media (min-width: 640px) and (max-width: 960px) { .card.third { grid-column: span 6; } }
+
+  /* visuals inside the wells */
+  .w-brand { display: grid; place-items: center; gap: 18px; padding: 24px; }
+  .w-brand img { width: min(70%, 300px); }
+  .swatches { display: flex; gap: 8px; }
+  .swatches span { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
+  .w-shot img { position: absolute; left: 8%; top: 12%; width: 104%; max-width: none; border-radius: 10px; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -24px rgba(18,19,23,.35); }
+  .w-docs img { position: absolute; width: 38%; max-width: none; border-radius: 4px; box-shadow: 0 0 0 1px var(--line), 0 14px 30px -20px rgba(18,19,23,.35); }
+  .w-docs img:nth-child(1) { left: 12%; top: 16%; rotate: -3deg; }
+  .w-docs img:nth-child(2) { left: 46%; top: 10%; rotate: 2deg; }
+  .w-words { padding: 22px; display: grid; align-content: center; gap: 10px; }
+  .w-words .ba { background: var(--white); border-radius: 14px; padding: 12px 14px; box-shadow: 0 0 0 1px var(--line); font-size: 15px; }
+  .w-words .ba small { display: block; font-size: 11px; letter-spacing: .06em; color: var(--muted); margin-bottom: 2px; }
+  .w-words .ba.before span { text-decoration: line-through; color: var(--muted); }
+  .w-words .ba.after { box-shadow: 0 0 0 1.5px var(--evergreen); color: var(--ink); }
+  .w-words .ba.after small { color: var(--evergreen); }
+  .w-diagram, .w-stages, .w-agents { display: grid; place-items: center; padding: 18px; }
+  .w-diagram svg { width: 100%; height: auto; max-width: 360px; }
+  .stages { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .stages b { font-weight: 500; font-size: 13px; color: var(--ink); background: var(--white); border-radius: 12px; padding: 10px 12px; box-shadow: 0 0 0 1px var(--line); }
+  .stages b em { font-style: normal; color: var(--evergreen); margin-right: 6px; }
+  .stages i { font-style: normal; color: var(--muted); }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 320px; }
+  .tools span { font-size: 14px; background: var(--white); border-radius: 999px; padding: 8px 14px; box-shadow: 0 0 0 1px var(--line); color: var(--ink); }
+  .tools span.main { background: var(--ink); color: #fff; box-shadow: none; }
+
+  section.rules { padding: 48px 0 72px; }
+  .rules ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; counter-reset: r; }
+  .rules li { counter-increment: r; background: var(--white); border-radius: 22px; box-shadow: 0 0 0 1px var(--line); padding: 20px; min-width: 0; }
+  .rules li::before { content: counter(r, decimal-leading-zero); display: block; color: var(--evergreen); font-weight: 500; font-size: 14px; margin-bottom: 10px; }
+  .rules li b { display: block; color: var(--ink); font-weight: 500; margin-bottom: 4px; }
+  .rules li span { font-size: 15px; }
+  @media (max-width: 1060px) { .rules ol { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .rules ol { grid-template-columns: 1fr; } }
+
+  footer.end { background: var(--ink); color: rgba(255,255,255,.72); border-radius: 44px 44px 0 0; padding: 56px 0 calc(40px + env(safe-area-inset-bottom)); }
+  footer.end img { height: 30px; width: auto; }
+  footer.end .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: end; }
+  footer.end p { margin: 16px 0 0; max-width: 56ch; font-size: 15px; }
+  footer.end a { color: var(--mint); }
+  footer.end small { display: block; margin-top: 28px; font-size: 13px; color: rgba(255,255,255,.5); }
+
+  .reveal { animation: rise .7s var(--ease) both; }
+  @keyframes rise { from { translate: 0 12px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  :focus-visible { outline: 2px solid var(--evergreen); outline-offset: 3px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="#top" aria-label="Softechinfra kit, back to top"><img src="design-system/logo/svg/softechinfra-logo.svg" alt="Softechinfra"></a>
+    <nav class="jump" aria-label="Sections">
+      <a href="#areas">What's inside</a>
+      <a href="#rules">The rules</a>
+      <a href="AGENTS.md" data-md>For agents</a>
+      <a href="LICENSE.md" data-md>Licence</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="reveal">
+      <span class="label">Softechinfra kit</span>
+      <h1>One kit for everything we make.</h1>
+      <p class="lead">The brand, the words, the documents, the product screens and the videos of Softechinfra, in one place that people and AI agents can both work from.</p>
+      <div class="actions">
+        <a class="btn primary" href="#areas">See what's inside</a>
+        <a class="btn quiet" href="agents/CONTEXT.md" data-md>Use it with ChatGPT or Claude</a>
+      </div>
+    </div>
+    <div>
+      <div class="film">
+        <video src="video/renders/kit-film-16x9.mp4" poster="video/renders/kit-film-16x9-poster.png" controls muted playsinline preload="metadata" aria-label="A 38-second film of what the kit holds"></video>
+      </div>
+      <p class="film-note">The kit film, 38 seconds, no sound. Rendered from HTML with the kit's own video pipeline.</p>
+    </div>
+  </div>
+
+  <section class="areas" id="areas">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What's inside</h2>
+        <p>Eight areas. Each one has a short routing file that tells a person or an agent which guide to open for which job.</p>
+      </div>
+      <div class="grid">
+        <a class="card" href="design-system/index.html">
+          <div class="well w-brand">
+            <img src="design-system/logo/svg/softechinfra-logo.svg" alt="">
+            <div class="swatches" aria-hidden="true"><span style="background:#0F7B55"></span><span style="background:#F6F5F1"></span><span style="background:#FFFFFF"></span><span style="background:#121317"></span><span style="background:#8FDDB5"></span></div>
+          </div>
+          <div class="body"><h3>Brand</h3><p>The Turn logo in every colourway, Evergreen, Host Grotesk, tokens, layout, components, motion and templates.</p><span class="go">Open the brand guide</span></div>
+        </a>
+        <a class="card" href="product-ui-kit/index.html">
+          <div class="well w-shot"><img src="product-ui-kit/assets/screens/clinic-1440.png" alt="A sample clinic schedule built with the product UI kit, labelled sample data"></div>
+          <div class="body"><h3>Product UI</h3><p>React and Tailwind parts for the screens inside product demos, in any client's colour, honest about sample data.</p><span class="go">Open the product UI guide</span></div>
+        </a>
+        <a class="card third" href="design-system/documents/README.md" data-md>
+          <div class="well w-docs"><img src="video/assets/documents/proposal-cover.png" alt=""><img src="video/assets/documents/letter.png" alt=""></div>
+          <div class="body"><h3>Documents</h3><p>A4 letters, proposals, guides, release notes and SOPs. One command to a PDF.</p><span class="go">Make a document</span></div>
+        </a>
+        <a class="card third" href="writing/CONTEXT.md" data-md>
+          <div class="well w-words">
+            <div class="ba before"><small>BEFORE</small><span>Empowering businesses with cutting-edge AI.</span></div>
+            <div class="ba after"><small>AFTER</small>AI-first solutions, built to run your business.</div>
+          </div>
+          <div class="body"><h3>Writing</h3><p>The voice, the No slop guide, eight channel guides and a linter that checks every draft.</p><span class="go">Write in our voice</span></div>
+        </a>
+        <a class="card third" href="documentation/CONTEXT.md" data-md>
+          <div class="well w-shot"><img src="product-ui-kit/assets/screens/docs-1440.png" alt="A sample help centre page built with the documentation parts, labelled as a demo"></div>
+          <div class="body"><h3>Documentation</h3><p>Guides, help centres, API references, runbooks and handovers; a diagram theme; twelve templates.</p><span class="go">Document it</span></div>
+        </a>
+        <a class="card third" href="video/README.md" data-md>
+          <div class="well w-shot" style="background:#121317"><img src="video/renders/kit-film-16x9-poster.png" alt="" style="left:0;top:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none"></div>
+          <div class="body"><h3>Video</h3><p>An HTML-to-MP4 renderer, the kit film, and title, lower-third, end-card and caption templates.</p><span class="go">Make a video</span></div>
+        </a>
+        <a class="card third" href="workspaces/CONTEXT.md" data-md>
+          <div class="well w-stages"><div class="stages" aria-hidden="true"><b><em>01</em>Brief</b><i>→</i><b><em>02</em>Draft</b><i>→</i><b><em>03</em>Review</b></div></div>
+          <div class="body"><h3>Workspaces</h3><p>Staged pipelines for writing, documents, video, demos and design, with a person checking each stage.</p><span class="go">Run a pipeline</span></div>
+        </a>
+        <a class="card third" href="agents/CONTEXT.md" data-md>
+          <div class="well w-agents"><div class="tools" aria-hidden="true"><span class="main">AGENTS.md</span><span>Claude</span><span>ChatGPT</span><span>Codex</span><span>Cursor</span><span>Gemini</span></div></div>
+          <div class="body"><h3>Agents</h3><p>Setup for every assistant, a paste-in system prompt, the kit as six knowledge files and prompt recipes.</p><span class="go">Set up your assistant</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="rules" id="rules">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The rules that always apply</h2>
+        <p>Every guide in the kit builds on these. The full list is in AGENTS.md.</p>
+      </div>
+      <ol>
+        <li><b>Real facts only</b><span>Numbers and claims come from the facts table, word for word. Nothing is invented.</span></li>
+        <li><b>Plain words</b><span>British English, sentence case, no hype, no em dashes, no emoji. The linter checks.</span></li>
+        <li><b>One accent</b><span>Evergreen on cream, white and ink, set in Host Grotesk.</span></li>
+        <li><b>The logo is a file</b><span>Never retyped, recoloured or put inside a badge.</span></li>
+        <li><b>Honest demos</b><span>Made-up data says Sample. Simulated actions say Demo mode.</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <img src="design-system/logo/svg/softechinfra-logo-on-dark.svg" alt="Softechinfra">
+        <p>We design, build and run software and AI. Founded in India in 2017, with clients in six countries.</p>
+      </div>
+      <div><a href="https://www.softechinfra.com">softechinfra.com</a></div>
+    </div>
+    <small>© 2026 Softechinfra. All rights reserved. Host Grotesk is under the SIL Open Font License; partner logos belong to their owners.</small>
+  </div>
+</footer>
+
+<script>
+  // On GitHub Pages, Markdown links open on GitHub, where they render.
+  (function () {
+    var m = location.hostname.match(/^([^.]+)\.github\.io$/);
+    if (!m) return;
+    var repo = location.pathname.split('/')[1];
+    document.querySelectorAll('a[data-md]').forEach(function (a) {
+      a.href = 'https://github.com/' + m[1] + '/' + repo + '/blob/main/' + a.getAttribute('href');
+    });
+  })();
+</script>
+</body>
+</html>

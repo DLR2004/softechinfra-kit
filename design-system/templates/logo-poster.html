@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Softechinfra logo poster (1080 × 1350)</title>
+<!-- A feed poster (4:5, for LinkedIn, Instagram and WhatsApp) that shares the logo: the mark large, drawn
+     over its own construction (the two quarter-circles, their squares, the half turn that lands it on itself),
+     and the full logo as the sign-off. Render it with `sh tools/still.sh` from the kit root. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
+<style>
+  html, body { margin: 0 }
+  body { width: 1080px; height: 1350px; background: #121317; color: #F6F5F1; font-family: "Host Grotesk", Inter, system-ui, sans-serif; position: relative; overflow: hidden }
+  .top { position: absolute; left: 72px; right: 72px; top: 68px; display: flex; justify-content: space-between; font-size: 26px; letter-spacing: -0.005em }
+  .eyebrow { color: #8FDDB5; font-weight: 500 }
+  .date { color: rgba(246, 245, 241, 0.5) }
+  .hero { position: absolute; left: 120px; top: 178px; width: 840px; height: 720px; display: block }
+  .copy { position: absolute; left: 72px; right: 72px; top: 946px }
+  h1 { margin: 0; font-size: 76px; line-height: 1.02; letter-spacing: -0.04em; font-weight: 500 }
+  p { margin: 22px 0 0; max-width: 860px; font-size: 30px; line-height: 1.4; color: rgba(246, 245, 241, 0.64) }
+  .bottom { position: absolute; left: 72px; right: 72px; bottom: 68px; display: flex; justify-content: space-between; align-items: flex-end }
+  .lockup { height: 54px; display: block }
+  .url { font-size: 24px; color: rgba(246, 245, 241, 0.6); line-height: 1 }
+</style>
+</head>
+<body>
+  <div class="top"><span class="eyebrow">Our new logo</span><span class="date">October 2026</span></div>
+
+  <svg class="hero" viewBox="-52 -22 168 144" aria-hidden="true">
+    <defs>
+      <marker id="tip" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M0 0L10 5L0 10Z" fill="#8FDDB5"/>
+      </marker>
+    </defs>
+    <!-- Construction: the axes through the turning point, each quarter's square and its full circle -->
+    <g fill="none" stroke="#F6F5F1" stroke-width="0.24">
+      <path d="M-52 50H116M32.11 -22V122" stroke-opacity="0.07"/>
+      <rect x="18.348" y="0" width="45.872" height="45.872" stroke-opacity="0.16"/>
+      <rect x="0" y="54.128" width="45.872" height="45.872" stroke-opacity="0.16"/>
+      <circle cx="64.22" cy="45.872" r="45.872" stroke-opacity="0.13"/>
+      <circle cx="0" cy="54.128" r="45.872" stroke-opacity="0.13"/>
+      <!-- The half turn: the mark is point-symmetric, so 180° lands it on itself -->
+      <circle cx="32.11" cy="50" r="66" stroke-opacity="0.2" stroke-dasharray="1.1 1.7"/>
+    </g>
+    <path d="M54.68 -12.02A66 66 0 0 1 91.93 22.11" fill="none" stroke="#8FDDB5" stroke-width="0.5" stroke-linecap="round" marker-end="url(#tip)"/>
+    <text x="82.6" y="-6" fill="#8FDDB5" font-size="5.4" font-family="Host Grotesk, Inter, sans-serif" font-weight="500">180°</text>
+    <!-- The mark -->
+    <path fill="#8FDDB5" d="M64.22 43.119L64.22 2.84A2.752 2.752 0 0 0 61.292 0.094A45.872 45.872 0 0 0 18.442 42.944A2.752 2.752 0 0 0 21.189 45.872L61.468 45.872A2.752 2.752 0 0 0 64.22 43.119ZM-0 56.881L0 97.16A2.752 2.752 0 0 0 2.928 99.906A45.872 45.872 0 0 0 45.778 57.056A2.752 2.752 0 0 0 43.031 54.128L2.752 54.128A2.752 2.752 0 0 0 -0 56.881Z"/>
+    <circle cx="32.11" cy="50" r="0.9" fill="#F6F5F1" fill-opacity="0.7"/>
+  </svg>
+
+  <div class="copy">
+    <h1>Two quarters, one turn.</h1>
+    <p>Two quarter-circles, offset so they turn into an S. Turn the mark half a revolution and it lands on itself.</p>
+  </div>
+
+  <div class="bottom">
+    <img class="lockup" src="../logo/svg/softechinfra-logo-on-dark.svg" alt="Softechinfra">
+    <span class="url">softechinfra.com</span>
+  </div>
+</body>
+</html>

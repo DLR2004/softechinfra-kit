@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Softech Clinic 2.4 release notes (sample)</title>
+<!-- A filled-in example of templates/release-notes.html, built to examples/release-notes-sample.pdf.
+     Softech Clinic is the product UI kit's made-up sample product: every version, reference and change
+     here is a sample. -->
+<style>
+{{CSS}}
+@page { @top-right { content: "Release notes · Softech Clinic 2.4 · Sample"; } }
+</style>
+</head>
+<body>
+
+<!-- CONTENT STARTS -->
+<header class="doc-head">
+  <span class="label">Release notes · Sample</span>
+  <h1>Softech Clinic 2.4</h1>
+  <p class="summary">Reminders now go out in one go at the end of the day, and the front desk can see who's waiting, and for how long, from a phone.</p>
+  <div class="meta-row" style="--cols:4">
+    <div><span>Released</span><b>6 December 2026</b></div>
+    <div><span>Version</span><b><span class="version">2.4.0</span></b></div>
+    <div><span>Applies to</span><b>Web and phone app</b></div>
+    <div><span>Previous version</span><b>2.3.2</b></div>
+  </div>
+</header>
+
+<h2>Highlights</h2>
+<div class="highlights" style="--cols:3">
+  <div><b>Reminders in one go</b><span>One button messages everyone booked for tomorrow who hasn't confirmed.</span></div>
+  <div><b>The waiting room on a phone</b><span>See who's here and the longest wait without going back to the desk.</span></div>
+  <div><b>Search by phone number</b><span>Find a patient from the number they give, not just the spelling of their name.</span></div>
+</div>
+
+<h2>Added</h2>
+<ul class="changes">
+  <li><div><strong>Send reminders</strong><p>A button on the Today screen sends tomorrow's reminders. Each message has the time, the clinician and a link to confirm or cancel.</p></div><span class="ref">REF-1042</span></li>
+  <li><div><strong>Waiting room card</strong><p>Lists everyone who's checked in, longest wait first, with the minutes they've waited. It's on the Today screen and in the phone app.</p></div><span class="ref">REF-1051</span></li>
+  <li><div><strong>Search by phone number</strong><p>Type a phone number into search (<span class="kbd">Ctrl</span> <span class="kbd">K</span>) to find the patient's record and today's appointment.</p></div><span class="ref">REF-1063</span></li>
+</ul>
+
+<h2>Changed</h2>
+<ul class="changes">
+  <li><div><strong>"Didn't arrive" asks for a reason</strong><p>Before, one click marked a missed appointment. Now you choose a reason (no reply, cancelled late, rebooked), so the monthly report shows why slots go unused.</p></div><span class="ref">REF-1038</span></li>
+  <li><div><strong>Booked blocks are outlined</strong><p>Booked appointments are white with an outline, so they no longer look like finished visits at a glance.</p></div><span class="ref">REF-1055</span></li>
+</ul>
+
+<h2>Fixed</h2>
+<ul class="changes">
+  <li><div><strong>The schedule sometimes stopped updating after lunch</strong><p>It now reconnects on its own when the connection drops, and shows "Reconnecting" while it does.</p></div><span class="ref">REF-1029</span></li>
+  <li><div><strong>Names with an apostrophe didn't appear in search</strong><p>Names such as O'Brien are found whether or not you type the apostrophe.</p></div><span class="ref">REF-1034</span></li>
+  <li><div><strong>The phone app showed yesterday's list after midnight</strong><p>It now changes to the new day at midnight in the clinic's time zone.</p></div><span class="ref">REF-1049</span></li>
+</ul>
+
+<h2>Known issues</h2>
+<ul class="changes">
+  <li><div><strong>Reminders to numbers outside India arrive late</strong><p>Messages to international numbers can take up to an hour.</p></div><span class="ref">REF-1066</span><span class="workaround"><b>Workaround:</b> send reminders before 17:00 IST for patients with international numbers. A fix is planned for 2.4.1.</span></li>
+  <li><div><strong>The waiting room card doesn't update in the phone app's background</strong><p>Counts can be a few minutes old when you reopen the app.</p></div><span class="ref">REF-1068</span><span class="workaround"><b>Workaround:</b> pull down on the Today screen to refresh.</span></li>
+</ul>
+
+<h2>Before and after you update</h2>
+<ol class="steps">
+  <li><div><strong>Nothing to do before</strong><br>The web app updates on its own overnight. Open bookings and notes are kept.</div></li>
+  <li><div><strong>Update the phone app</strong><br>Install 2.4.0 from the App Store or Google Play when your phone offers it.</div></li>
+  <li><div><strong>Check the version</strong><br>Open Settings, then About.<span class="result">Result: it shows version 2.4.0.</span></div></li>
+</ol>
+
+<div class="panel keep">
+  <strong>Questions about this release?</strong> Ask clinic support, or reply to the email these notes came with.<br>
+  <span class="muted">help@example.com · 09:00 to 18:00 IST, Monday to Saturday</span>
+</div>
+<!-- CONTENT ENDS -->
+
+</body>
+</html>

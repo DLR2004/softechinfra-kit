@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Softech Clinic front desk guide (sample)</title>
+<!-- A filled-in example of templates/guide.html, built to examples/guide-sample.pdf.
+     Softech Clinic is the product UI kit's made-up sample product: every name, time and figure here
+     is a sample, and the screens are the kit's sample clinic (product-ui-kit/assets/screens). -->
+<style>
+{{CSS}}
+@page { @top-right { content: "Softech Clinic front desk guide · Sample"; } }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  {{LOGO_SVG}}
+  {{BIGMARK_SVG}}
+  <div class="titles">
+    <div class="doc-type">User guide · Sample</div>
+    <h1>Softech Clinic: running the front desk</h1>
+    <p class="subtitle">For front desk staff. Check people in, keep the schedule moving and book follow-ups, from a desk or a phone.</p>
+  </div>
+  <div class="meta">
+    <div><span>For</span><b>Front desk staff at a sample clinic</b></div>
+    <div><span>Version</span><b>Guide 1.0, for Softech Clinic 2.4</b></div>
+    <div><span>Date</span><b>6 December 2026</b></div>
+  </div>
+</section>
+
+<!-- CONTENT STARTS -->
+<span class="label">Contents</span>
+<ol class="toc">
+  <li><span class="n">01</span><span class="t">Getting started<small>Signing in, choosing your role and reading the Today screen</small></span><span class="p">3</span></li>
+  <li><span class="n">02</span><span class="t">Checking people in<small>Marking arrivals and what each colour on the schedule means</small></span><span class="p">4</span></li>
+  <li><span class="n">03</span><span class="t">Booking an appointment<small>Finding a free slot and sending reminders</small></span><span class="p">5</span></li>
+  <li><span class="n">04</span><span class="t">When something goes wrong<small>Common problems and their fixes</small></span><span class="p">6</span></li>
+  <li><span class="n">A</span><span class="t">Glossary and appendix<small>Terms, keyboard shortcuts and who to contact</small></span><span class="p">7</span></li>
+</ol>
+
+<h2>About this guide</h2>
+<p class="lead">This guide is for the people at the front desk of a clinic using Softech Clinic. It covers a normal day: checking people in, keeping clinicians on time and booking the next visit. Settings and reports are in the administrator's guide.</p>
+<div class="two-col">
+  <div>
+    <h3>How it's set out</h3>
+    <p>Each chapter starts with what you'll be able to do, then the steps in order. Buttons and screens are named exactly as they appear in the app.</p>
+    <p>Softech Clinic is a sample product, and every screen in this guide shows made-up patients and times.</p>
+  </div>
+  <div>
+    <h3>What the marks mean</h3>
+    <ul>
+      <li><strong>Note:</strong> something useful to know</li>
+      <li><strong>Warning:</strong> something that could lose a booking or a patient's place</li>
+      <li><span class="kbd">Ctrl</span> <span class="kbd">K</span> a key or shortcut (<span class="kbd">Cmd</span> on a Mac)</li>
+      <li><span class="tag">Sample</span> a screen with made-up data</li>
+    </ul>
+  </div>
+</div>
+
+<section class="chapter">
+  <span class="chapter-no">01</span>
+  <h1>Getting started</h1>
+  <p class="lead">By the end of this chapter you'll be signed in as front desk and know where to look on the Today screen.</p>
+
+  <h2><span class="n">1.1</span>What you need</h2>
+  <ul>
+    <li>A front desk account, set up by your clinic's administrator</li>
+    <li>Chrome, Edge or Safari on the desk computer, or the Softech Clinic app on a phone</li>
+    <li>The day's list of expected walk-ins, if your clinic takes them</li>
+  </ul>
+
+  <h2><span class="n">1.2</span>Sign in and choose your role</h2>
+  <ol class="steps">
+    <li><div><strong>Open Softech Clinic</strong><br>Use the bookmark on the desk computer, or open the app on your phone.</div></li>
+    <li><div><strong>Sign in with your clinic email</strong><br>Your administrator sent the first password by email. You'll set your own the first time.</div></li>
+    <li><div><strong>Choose Front desk</strong><br>The role switch is at the top right. Front desk shows the whole day; Doctor shows one clinician's list.<span class="result">Result: the Today screen opens, with today's date above the title.</span></div></li>
+  </ol>
+
+  <figure class="figure">
+    <div class="frame"><img src="{{IMG:clinic-today-top.png}}" alt="The top of the Today screen: the demo bar, the menu, the title with Send reminders and New appointment, and four counts"></div>
+    <figcaption><b>Figure 1.1</b>The top of the Today screen: the day's counts, with Who's where and the appointments list below.<span class="tag">Sample</span></figcaption>
+  </figure>
+
+  <div class="callout note"><span class="callout-label">Note</span><p>The four counts at the top update as you check people in. "Waiting now" is the one to watch: it shows how many people are in the waiting room and the longest wait.</p></div>
+</section>
+
+<section class="chapter">
+  <span class="chapter-no">02</span>
+  <h1>Checking people in</h1>
+  <p class="lead">When someone arrives, mark them as here so their clinician knows.</p>
+
+  <h2><span class="n">2.1</span>Mark an arrival</h2>
+  <ol class="steps">
+    <li><div><strong>Find the appointment</strong><br>Click the person's block in <strong>Who's where</strong>, or search by name or phone number with <span class="kbd">Ctrl</span> <span class="kbd">K</span>.</div></li>
+    <li><div><strong>Check their details</strong><br>Confirm the name and date of birth with the person before you go on.</div></li>
+    <li><div><strong>Click Arrived</strong><br>The block turns amber and the person joins the waiting room list.<span class="result">Result: "Waiting now" goes up by one, and the clinician sees them in their list.</span></div></li>
+  </ol>
+
+  <figure class="figure">
+    <div class="frame"><img src="{{IMG:clinic-schedule.png}}" alt="Who's where: three clinicians' rows from 09:00 to 13:00, with blocks coloured by state and a line at the current time"></div>
+    <figcaption><b>Figure 2.1</b>Who's where. The black line is now; blocks to its left should be seen or with a clinician.<span class="tag">Sample</span></figcaption>
+  </figure>
+
+  <h2><span class="n">2.2</span>What each colour means</h2>
+  <table class="keep">
+    <thead><tr><th>State</th><th>What it means</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td class="nowrap">Booked</td><td>Expected, not here yet</td><td>Nothing until they arrive</td></tr>
+      <tr><td class="nowrap">Waiting</td><td>Here and checked in</td><td>Tell them roughly how long, if it's over 15 minutes</td></tr>
+      <tr><td class="nowrap">With clinician</td><td>In the room now</td><td>Nothing</td></tr>
+      <tr><td class="nowrap">Seen</td><td>The visit is finished</td><td>Book a follow-up if the clinician asked for one</td></tr>
+      <tr><td class="nowrap">Didn't arrive</td><td>Missed the appointment</td><td>After 15 minutes, mark it and message them to rebook</td></tr>
+    </tbody>
+  </table>
+
+</section>
+
+<section class="chapter">
+  <span class="chapter-no">03</span>
+  <h1>Booking an appointment</h1>
+  <p class="lead">Book follow-ups before people leave, and send reminders the day before. Both work the same on the desk computer and the phone app.</p>
+
+  <div class="two-col">
+    <div>
+      <h2><span class="n">3.1</span>Book a follow-up</h2>
+      <ol class="steps">
+        <li><div><strong>Click New appointment</strong><br>It's the green button at the top of the Today screen.</div></li>
+        <li><div><strong>Choose the clinician</strong><br>Free slots for the next two weeks appear, earliest first.</div></li>
+        <li><div><strong>Pick a slot and the patient</strong><br>Start typing a name; existing patients appear as you type.</div></li>
+        <li><div><strong>Click Book</strong><br>The block appears on the schedule in white, as Booked.<span class="result">Result: the patient gets a confirmation message.</span></div></li>
+      </ol>
+
+      <h2><span class="n">3.2</span>Send tomorrow's reminders</h2>
+      <p>Click <strong>Send reminders</strong> at the end of the day. Everyone booked for tomorrow who hasn't confirmed gets a message with their time and clinician.</p>
+    </div>
+    <figure class="figure">
+      <div class="frame phone"><img src="{{IMG:clinic-phone.png}}" alt="The Today screen on a phone, with Send reminders and New appointment under the title"></div>
+      <figcaption><b>Figure 3.1</b>The same screen in the phone app.<span class="tag">Sample</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="callout note"><span class="callout-label">Note</span><p>Reminders go only to people who agreed to messages when they registered. Their record shows a message icon next to the phone number.</p></div>
+</section>
+
+<section class="chapter">
+  <span class="chapter-no">04</span>
+  <h1>When something goes wrong</h1>
+  <p class="lead">The problems front desks meet most often, what causes them and the fix. If none of these help, the appendix says who to contact.</p>
+  <table>
+    <thead><tr><th>What you see</th><th>Likely cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>You can't find a patient by name</td><td>The name is spelt differently on their record</td><td>Search by phone number instead</td></tr>
+      <tr><td>A clinician's row is empty</td><td>They're marked as away today</td><td>Ask the administrator to check the rota</td></tr>
+      <tr><td>The schedule hasn't changed for a while</td><td>The connection dropped</td><td>Reload the page; nothing you entered is lost</td></tr>
+      <tr><td>A reminder didn't reach someone</td><td>They haven't agreed to messages</td><td>Call them, and ask if they'd like reminders</td></tr>
+      <tr><td>Two people are booked in one slot</td><td>One was booked from the phone app while offline</td><td>Move one booking and message the patient</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warning"><span class="callout-label">Warning</span><p>If Softech Clinic is down for more than 10 minutes during opening hours, switch to the paper register at the desk and enter the arrivals once it's back. Write the time each person arrived.</p></div>
+</section>
+
+<section class="chapter">
+  <span class="chapter-no">A</span>
+  <h1>Glossary and appendix</h1>
+
+  <h2>Glossary</h2>
+  <dl class="glossary">
+    <dt>Block</dt><dd>One appointment on the schedule, shown as a coloured box in the clinician's row.</dd>
+    <dt>Clinician</dt><dd>A doctor or nurse who sees patients. Each has one row in Who's where.</dd>
+    <dt>Front desk</dt><dd>The role that sees every clinician's day and checks people in.</dd>
+    <dt>Waiting room</dt><dd>The list of people who are here and checked in, longest wait first.</dd>
+    <dt>Didn't arrive</dt><dd>An appointment the patient missed. The slot becomes free to book.</dd>
+    <dt>Reminder</dt><dd>A message sent the day before, with the time and the clinician's name.</dd>
+  </dl>
+
+  <h2>Keyboard shortcuts</h2>
+  <table class="keep">
+    <thead><tr><th>Keys</th><th>What they do</th></tr></thead>
+    <tbody>
+      <tr><td><span class="kbd">Ctrl</span> <span class="kbd">K</span></td><td>Search patients by name or phone number</td></tr>
+      <tr><td><span class="kbd">N</span></td><td>New appointment</td></tr>
+      <tr><td><span class="kbd">Esc</span></td><td>Close the open panel without saving</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Getting help</h2>
+  <div class="panel keep">
+    <strong>Clinic support</strong>, for anything this guide doesn't answer<br>
+    <span class="muted">help@example.com · 09:00 to 18:00 IST, Monday to Saturday</span>
+  </div>
+</section>
+<!-- CONTENT ENDS -->
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+/* Softech product UI kit: the Tailwind 4 theme. In the demo's globals.css:
+     @import "tailwindcss";
+     @import "./kit/theme.css";
+   Every value comes from tokens.css (generated); this file only names them for Tailwind and adds the base rules and
+   motion. Utilities: bg-accent, text-on-accent, text-accent-text, bg-accent-soft, bg-canvas, bg-surface, text-ink,
+   text-body, text-muted, ring-line, bg-success-soft text-success-ink, text-ui, text-small, rounded-card, shadow-lift,
+   ease-out, animate-rise … (see README.md). */
+@import "./fonts/fonts.css";
+@import "./tokens.css";
+
+@theme inline {
+  --font-sans: var(--sx-font);
+  --font-mono: var(--sx-font-mono);
+
+  /* Accent: a setting (lib/accent.ts) */
+  --color-accent: var(--sx-accent);
+  --color-accent-hover: var(--sx-accent-hover);
+  --color-accent-deep: var(--sx-accent-deep);
+  --color-accent-soft: var(--sx-accent-soft);
+  --color-accent-tint: var(--sx-accent-tint);
+  --color-accent-text: var(--sx-accent-text);
+  --color-on-accent: var(--sx-on-accent);
+  --color-accent-line: var(--sx-accent-line);
+
+  /* Neutrals */
+  --color-canvas: var(--sx-canvas);
+  --color-sand: var(--sx-sand);
+  --color-surface: var(--sx-surface);
+  --color-line: var(--sx-line);
+  --color-line-strong: var(--sx-line-strong);
+  --color-ink: var(--sx-ink);
+  --color-body: var(--sx-body);
+  --color-muted: var(--sx-muted);
+  --color-inverse: var(--sx-inverse);
+
+  /* Status: fixed, never the accent */
+  --color-success: var(--sx-success);
+  --color-success-soft: var(--sx-success-soft);
+  --color-success-ink: var(--sx-success-ink);
+  --color-warning: var(--sx-warning);
+  --color-warning-soft: var(--sx-warning-soft);
+  --color-warning-ink: var(--sx-warning-ink);
+  --color-error: var(--sx-error);
+  --color-error-soft: var(--sx-error-soft);
+  --color-error-ink: var(--sx-error-ink);
+  --color-info: var(--sx-info);
+  --color-info-soft: var(--sx-info-soft);
+  --color-info-ink: var(--sx-info-ink);
+
+  /* Type scale (compact, for app screens) */
+  --text-micro: var(--sx-text-micro);
+  --text-micro--line-height: var(--sx-text-micro-line);
+  --text-micro--letter-spacing: var(--sx-text-micro-tracking);
+  --text-caption: var(--sx-text-caption);
+  --text-caption--line-height: var(--sx-text-caption-line);
+  --text-small: var(--sx-text-small);
+  --text-small--line-height: var(--sx-text-small-line);
+  --text-ui: var(--sx-text-ui);
+  --text-ui--line-height: var(--sx-text-ui-line);
+  --text-read: var(--sx-text-read);
+  --text-read--line-height: var(--sx-text-read-line);
+  --text-lead: var(--sx-text-lead);
+  --text-lead--line-height: var(--sx-text-lead-line);
+  --text-lead--letter-spacing: var(--sx-text-lead-tracking);
+  --text-title: var(--sx-text-title);
+  --text-title--line-height: var(--sx-text-title-line);
+  --text-title--letter-spacing: var(--sx-text-title-tracking);
+  --text-heading: var(--sx-text-heading);
+  --text-heading--line-height: var(--sx-text-heading-line);
+  --text-heading--letter-spacing: var(--sx-text-heading-tracking);
+  --text-display: var(--sx-text-display);
+  --text-display--line-height: var(--sx-text-display-line);
+  --text-display--letter-spacing: var(--sx-text-display-tracking);
+
+  /* Shape */
+  --radius-field: var(--sx-radius-field);
+  --radius-tile: var(--sx-radius-tile);
+  --radius-card: var(--sx-radius-card);
+  --radius-sheet: var(--sx-radius-sheet);
+  --shadow-card: var(--sx-shadow-card);
+  --shadow-lift: var(--sx-shadow-lift);
+  --shadow-float: var(--sx-shadow-float);
+
+  /* Motion (the brand's easing) */
+  --ease-out: var(--sx-ease-out);
+  --ease-spring: var(--sx-ease-spring);
+  --ease-turn: var(--sx-ease-turn);
+  --animate-rise: sx-rise var(--sx-slow) var(--sx-ease-out) both;
+  --animate-pop: sx-pop 380ms var(--sx-ease-spring);
+  --animate-sheet-up: sx-sheet-up var(--sx-sheet) var(--sx-ease-out) both;
+  --animate-sheet-in: sx-sheet-in var(--sx-sheet) var(--sx-ease-out) both;
+  --animate-fade: sx-fade var(--sx-base) var(--sx-ease-out) both;
+  --animate-shimmer: sx-shimmer 1.2s linear infinite;
+  --animate-live: sx-live 1.8s ease-in-out infinite;
+  --animate-typing: sx-typing 1.1s ease-in-out infinite;
+}
+
+@keyframes sx-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes sx-pop { 0% { transform: scale(1); } 40% { transform: scale(1.16); } 100% { transform: scale(1); } }
+@keyframes sx-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sx-sheet-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes sx-drawer { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes sx-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sx-shimmer { from { background-position: -400px 0; } to { background-position: 400px 0; } }
+@keyframes sx-live {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sx-success) 45%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--sx-success) 0%, transparent); }
+}
+@keyframes sx-typing { 0%, 60%, 100% { opacity: 0.25; transform: none; } 30% { opacity: 1; transform: translateY(-2px); } }
+@keyframes sx-draw { from { stroke-dashoffset: var(--len, 400); } to { stroke-dashoffset: 0; } }
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: calc(var(--sx-bar) + 72px);
+  }
+  body {
+    background: var(--sx-canvas);
+    color: var(--sx-ink);
+    font-family: var(--sx-font);
+    font-size: var(--sx-text-ui);
+    line-height: var(--sx-text-ui-line);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* Tailwind 4 dropped the pointer on buttons; anything clickable shows the hand */
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [role="tab"], [role="radio"], [role="switch"],
+  [role="option"], label:has(input:not(:disabled)), select, summary, input[type="checkbox"], input[type="radio"] {
+    cursor: pointer;
+  }
+  button:disabled { cursor: not-allowed; }
+  /* Rings are for the keyboard; a tap or click shows none */
+  :focus-visible { outline: 2px solid var(--sx-accent-text); outline-offset: 2px; }
+  :focus:not(:focus-visible) { outline: none; }
+  ::selection { background: var(--sx-accent-soft); color: var(--sx-ink); }
+  dialog { color: inherit; }
+
+  dialog::backdrop { background: transparent; }
+}
+
+/* The demo bar and the phone tabs reserve their room when they're on the page (no script, no flash). Unlayered, so
+   they beat the defaults in tokens.css. */
+html:has([data-sx-bar]) { --sx-bar: 40px; }
+html:has([data-sx-tabs]) { --sx-tabs: 64px; }
+@media (min-width: 1024px) { html:has([data-sx-tabs]) { --sx-tabs: 0px; } }
+
+@layer utilities {
+  /* Tabular figures for numbers, counts and tables */
+  .num { font-variant-numeric: tabular-nums; }
+  /* Press feedback for tappable things */
+  .tap { transition: transform var(--sx-fast) var(--sx-ease-out); }
+  .tap:active { transform: scale(0.97); }
+  /* Horizontal rails: scrollable, no scrollbar */
+  .rail { scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  /* Loading placeholders */
+  .skeleton {
+    background: linear-gradient(90deg, var(--sx-sand) 0%, #F7F8FA 40%, var(--sx-sand) 80%);
+    background-size: 800px 100%;
+    animation: sx-shimmer 1.2s linear infinite;
+  }
+  .draw { stroke-dasharray: var(--len, 400); animation: sx-draw 900ms var(--sx-ease-out) both; }
+}
+
+/* Motion is short and never holds content back; with reduced motion it all but stops */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

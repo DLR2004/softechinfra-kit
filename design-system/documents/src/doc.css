@@ -1,0 +1,200 @@
+/* Softechinfra documents: the print stylesheet for letters, proposals, quotes, reports and one-pagers.
+   A4, Host Grotesk, ink on white with Evergreen accents. Built into each template by the brand's build script; the {{…}} placeholders become embedded fonts and logos,
+   so a built template works on its own, from any folder. */
+
+@font-face { font-family: "Host Grotesk"; font-weight: 300 800; src: url("{{FONT_LATIN}}") format("truetype"); }
+/* The extended set adds ₹, ā and other Latin Extended characters (U+20B9 is in it) */
+@font-face { font-family: "Host Grotesk"; font-weight: 300 800; src: url("{{FONT_EXT}}") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  /* Colour (from design-system/tokens) */
+  --ink: #121317;          /* headings, key numbers */
+  --text: #34363C;         /* body text: a step darker than the web's #4A4D55, for print */
+  --muted: #6A6D74;        /* captions, labels, page furniture */
+  --line: #E6E3DC;         /* hairlines, table rules */
+  --line-strong: #CFCAC0;
+  --cream: #F6F5F1;        /* cover, table heads, quiet panels */
+  --sand: #EFEDE8;
+  --green: #0F7B55;        /* Evergreen: the only accent */
+  --green-deep: #0A4F37;
+  --green-soft: #E3F2EA;   /* callouts */
+  --mint: #8FDDB5;         /* on dark only */
+  --warn: #B7791F;
+  --warn-soft: #FBF1E1;    /* warning callouts only: a real caution, never decoration */
+  --warn-deep: #6F4610;
+  /* Type (print sizes) */
+  --font: "Host Grotesk", Arial, Helvetica, sans-serif;
+  --body: 10pt; --lead: 12.5pt; --small: 8.5pt; --micro: 7.5pt;
+  --h1: 26pt; --h2: 15pt; --h3: 11.5pt; --title: 36pt; --stat: 22pt;
+}
+
+/* Page: A4 with room for a running header and footer. Page 1 of a proposal is a full-bleed cover. */
+@page {
+  size: A4;
+  margin: 28mm 18mm 22mm 18mm;
+  /* The logo file itself (never the name retyped), 3.4 mm tall */
+  @top-left { content: url("{{LOGO_SMALL_DATA}}"); vertical-align: bottom; padding-bottom: 6mm; }
+  /* Each template sets its own label here, e.g. @page { @top-right { content: "Proposal for Acme" } } */
+  @top-right { content: ""; font: 400 8pt var(--font); color: var(--muted); vertical-align: bottom; padding-bottom: 6mm; }
+  @bottom-left { content: "softechinfra.com"; font: 400 7.5pt var(--font); color: var(--muted); vertical-align: top; padding-top: 4mm; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 400 7.5pt var(--font); color: var(--muted); vertical-align: top; padding-top: 4mm; }
+}
+@page cover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-left { content: none } @bottom-right { content: none } }
+@page letterhead { margin: 16mm 18mm 22mm 18mm; @top-left { content: none } @top-right { content: none } }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: var(--font); font-size: var(--body); line-height: 1.55; color: var(--text); font-feature-settings: "kern"; }
+
+/* Headings */
+h1, h2, h3 { color: var(--ink); font-weight: 500; margin: 0; text-wrap: balance; break-after: avoid; }
+h1 { font-size: var(--h1); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 6mm; }
+h2 { font-size: var(--h2); line-height: 1.2; letter-spacing: -0.02em; margin: 9mm 0 3mm; }
+h2 .n { color: var(--green); margin-right: 2.5mm; font-variant-numeric: tabular-nums; }
+h3 { font-size: var(--h3); line-height: 1.3; letter-spacing: -0.01em; margin: 6mm 0 2mm; }
+p { margin: 0 0 3mm; orphans: 3; widows: 3; }
+.lead { font-size: var(--lead); line-height: 1.5; color: var(--text); margin-bottom: 5mm; }
+.label { display: block; font-size: var(--small); font-weight: 500; color: var(--green); margin-bottom: 2mm; letter-spacing: 0.01em; }
+.muted { color: var(--muted); }
+.small { font-size: var(--small); }
+strong, b { color: var(--ink); font-weight: 500; }
+a { color: var(--green); text-decoration: none; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin: 0 0 1.2mm; }
+li::marker { color: var(--green); }
+hr { border: 0; border-top: 0.6pt solid var(--line); margin: 6mm 0; }
+
+/* Tables: cream head, hairline rows, numbers right-aligned in tabular figures */
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 9pt; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+table.keep { break-inside: avoid; } /* short tables (up to about 12 rows) stay on one page */
+th { text-align: left; font-weight: 500; color: var(--ink); background: var(--cream); padding: 2.4mm 3mm; font-size: var(--small); }
+td { padding: 2.4mm 3mm; border-bottom: 0.6pt solid var(--line); vertical-align: top; }
+.num, td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.total td { border-bottom: 0; border-top: 1pt solid var(--ink); font-weight: 500; color: var(--ink); }
+.table-note { font-size: var(--small); color: var(--muted); margin-top: -3mm; }
+
+/* Panels */
+.callout { background: var(--green-soft); color: var(--green-deep); border-radius: 3mm; padding: 4mm 5mm; margin: 4mm 0 5mm; break-inside: avoid; }
+.callout strong { color: var(--green-deep); }
+.panel { background: var(--cream); border-radius: 3mm; padding: 4mm 5mm; margin: 4mm 0 5mm; break-inside: avoid; }
+.stats { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 4mm; margin: 4mm 0 6mm; break-inside: avoid; }
+.stat { border-top: 1pt solid var(--ink); padding-top: 2.5mm; }
+.stat b { display: block; font-size: var(--stat); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stat span { display: block; font-size: var(--small); color: var(--muted); margin-top: 1.5mm; line-height: 1.35; }
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 2mm 0 5mm; }
+.steps > li { counter-increment: step; display: grid; grid-template-columns: 9mm minmax(0, 1fr); gap: 2mm; padding: 3mm 0; border-top: 0.6pt solid var(--line); break-inside: avoid; }
+.steps > li::before { content: counter(step, decimal-leading-zero); color: var(--green); font-weight: 500; font-variant-numeric: tabular-nums; }
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8mm; }
+.page-break { break-before: page; }
+.keep { break-inside: avoid; }
+.nowrap { white-space: nowrap; }
+
+/* Cover (proposals, reports): full bleed, cream, the mark cropped large at the bottom right */
+.cover { page: cover; position: relative; width: 210mm; height: 297mm; background: var(--cream); overflow: hidden; break-after: page; padding: 20mm 18mm; display: flex; flex-direction: column; }
+.cover .logo { height: 9mm; width: 61.4mm; display: block; align-self: flex-start; }
+.cover .bigmark { position: absolute; right: -22mm; bottom: -30mm; height: 170mm; width: auto; opacity: 1; }
+.cover .titles { margin-top: 62mm; max-width: 135mm; position: relative; }
+.cover .doc-type { font-size: 10pt; font-weight: 500; color: var(--green); margin-bottom: 5mm; }
+.cover h1 { font-size: var(--title); line-height: 1.02; letter-spacing: -0.04em; margin: 0 0 6mm; }
+.cover .subtitle { font-size: 13pt; line-height: 1.45; color: var(--text); margin: 0; }
+.cover .meta { margin-top: auto; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4mm; max-width: 88mm; font-size: 8.5pt; }
+.cover .meta span { display: block; color: var(--muted); margin-bottom: 1mm; }
+.cover .meta b { font-size: 10pt; }
+
+/* Letterhead (letters, one-page quotes) */
+.letterhead { page: letterhead; }
+.lh-top { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 5mm; border-bottom: 0.6pt solid var(--line); margin-bottom: 9mm; }
+.lh-top .logo { height: 8.5mm; width: 58mm; display: block; }
+.lh-top .contact { text-align: right; font-size: var(--small); line-height: 1.5; color: var(--muted); }
+.letter-meta { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 8mm; margin-bottom: 8mm; font-size: 9.5pt; }
+.subject { font-size: 11.5pt; font-weight: 500; color: var(--ink); margin: 0 0 5mm; }
+.signoff { margin-top: 9mm; break-inside: avoid; }
+.signoff .name { color: var(--ink); font-weight: 500; margin-top: 12mm; }
+.legal { position: fixed; bottom: -14mm; left: 0; right: 0; font-size: var(--micro); color: var(--muted); }
+
+/* ------------------------------------------------------------------------------------------------
+   Guides, release notes and SOPs (added in 1.5). Letters and proposals don't use these classes.
+   ------------------------------------------------------------------------------------------------ */
+
+/* Document head: the opening block of a document without a cover (release notes, SOPs) */
+.doc-head { padding-bottom: 5mm; margin-bottom: 7mm; border-bottom: 0.6pt solid var(--line); break-inside: avoid; }
+.doc-head h1 { margin-bottom: 3mm; }
+.doc-head .summary { font-size: var(--lead); line-height: 1.5; margin: 0 0 6mm; max-width: 150mm; }
+.meta-row { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 4mm; font-size: var(--small); line-height: 1.4; }
+.meta-row span { display: block; color: var(--muted); margin-bottom: 0.8mm; }
+.meta-row b { font-size: 9.5pt; font-variant-numeric: tabular-nums; }
+.meta-row span.version { display: inline-block; margin: 0; color: var(--green-deep); }
+
+/* Small tags: "Sample" on made-up screens and figures, and version numbers */
+.tag { display: inline-block; font-size: var(--micro); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.5; color: var(--muted); border: 0.6pt solid var(--line-strong); border-radius: 99px; padding: 0 1.8mm; vertical-align: 0.3mm; white-space: nowrap; }
+.version { display: inline-block; font-size: var(--small); font-weight: 500; line-height: 1.5; color: var(--green-deep); background: var(--green-soft); border-radius: 99px; padding: 0.2mm 2.2mm; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Callouts with a label: a note (green, as .callout) or a warning (a real caution only) */
+.callout-label { display: block; font-size: var(--small); font-weight: 500; margin-bottom: 1mm; letter-spacing: 0.01em; }
+.callout > p:last-child, .callout > ul:last-child { margin-bottom: 0; }
+.callout.warning { background: var(--warn-soft); color: var(--warn-deep); }
+.callout.warning strong { color: var(--warn-deep); }
+
+/* Figures: a screen in a hairline frame, a numbered caption, and a "Sample" tag on made-up data */
+figure.figure { margin: 4mm 0 6mm; break-inside: avoid; }
+.figure .frame { border: 0.6pt solid var(--line-strong); border-radius: 2.5mm; overflow: hidden; background: var(--cream); }
+.figure .frame img { display: block; width: 100%; height: auto; }
+.figure .frame.phone { width: 56mm; margin: 0 auto; border-radius: 5mm; }
+.figure .placeholder { aspect-ratio: 3 / 1; display: flex; align-items: center; justify-content: center; padding: 6mm; text-align: center; color: var(--muted); font-size: var(--small); }
+.figure .frame.phone .placeholder { aspect-ratio: 9 / 19.5; }
+.figure figcaption { margin-top: 2.4mm; font-size: var(--small); line-height: 1.45; color: var(--muted); }
+.figure figcaption b { color: var(--ink); font-weight: 500; margin-right: 1.5mm; }
+.figure figcaption .tag { margin-left: 1.5mm; }
+
+/* Steps: an optional result line; .check adds a box to tick (SOPs); .checklist for unordered checks */
+.steps .result { display: block; margin-top: 1mm; font-size: var(--small); color: var(--muted); }
+.steps .who { margin-left: 2.5mm; font-size: var(--small); color: var(--muted); }  /* inline, after the step's title */
+.steps.check > li { grid-template-columns: 9mm minmax(0, 1fr) 6mm; }
+.steps.check > li::after { content: ""; width: 3.4mm; height: 3.4mm; border: 0.8pt solid var(--line-strong); border-radius: 0.8mm; margin-top: 0.5mm; justify-self: end; }
+ul.checklist { list-style: none; padding: 0; margin: 1mm 0 5mm; }
+ul.checklist > li { position: relative; padding: 0 0 0 7mm; margin: 0 0 2mm; break-inside: avoid; }
+ul.checklist > li::before { content: ""; position: absolute; left: 0; top: 0.8mm; width: 3.4mm; height: 3.4mm; border: 0.8pt solid var(--line-strong); border-radius: 0.8mm; }
+
+/* Keys and short codes */
+.kbd { display: inline-block; font-size: 8pt; font-weight: 500; line-height: 1.35; color: var(--ink); border: 0.6pt solid var(--line-strong); border-bottom-width: 1.2pt; border-radius: 1mm; padding: 0 1.3mm; white-space: nowrap; }
+code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 8.4pt; color: var(--ink); background: var(--sand); border-radius: 1mm; padding: 0.1mm 1mm; }
+
+/* Contents: chapter number, title with a one-line description, page */
+.toc { list-style: none; padding: 0; margin: 2mm 0 9mm; }
+.toc > li { display: grid; grid-template-columns: 9mm minmax(0, 1fr) 10mm; gap: 2mm; padding: 2.8mm 0; border-top: 0.6pt solid var(--line); margin: 0; break-inside: avoid; }
+.toc > li:last-child { border-bottom: 0.6pt solid var(--line); }
+.toc .n { color: var(--green); font-weight: 500; font-variant-numeric: tabular-nums; }
+.toc .t { color: var(--ink); font-weight: 500; }
+.toc .t small { display: block; font-size: var(--small); font-weight: 400; color: var(--muted); margin-top: 0.6mm; }
+.toc .p { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Chapters: each starts on a new page with its number above the title */
+.chapter { break-before: page; }
+.chapter-no { display: block; font-size: 10pt; font-weight: 500; color: var(--green); margin-bottom: 3mm; font-variant-numeric: tabular-nums; }
+
+/* Glossary: term and meaning, hairline rows */
+dl.glossary { display: grid; grid-template-columns: 40mm minmax(0, 1fr); margin: 2mm 0 6mm; }
+.glossary dt, .glossary dd { margin: 0; padding: 2.4mm 0; border-top: 0.6pt solid var(--line); }
+.glossary dt { color: var(--ink); font-weight: 500; padding-right: 4mm; break-after: avoid; }
+
+/* Release notes: highlights, then change lists (Added, Changed, Fixed, Known issues) */
+.highlights { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 5mm; margin: 2mm 0 7mm; break-inside: avoid; }
+.highlights > div { border-top: 1pt solid var(--ink); padding-top: 2.6mm; }
+.highlights b { display: block; font-size: var(--h3); line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 1.2mm; }
+.highlights span { display: block; font-size: 9pt; line-height: 1.45; }
+.changes { list-style: none; padding: 0; margin: 1mm 0 6mm; }
+.changes > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 6mm; padding: 2.3mm 0; border-top: 0.6pt solid var(--line); margin: 0; break-inside: avoid; }
+.changes > li:last-child { border-bottom: 0.6pt solid var(--line); }
+.changes p { margin: 0.6mm 0 0; }
+.changes .ref { font-size: var(--small); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 0.3mm; }
+.changes .workaround { grid-column: 1 / -1; margin-top: 1mm; font-size: var(--small); color: var(--muted); }
+.changes .workaround b { color: var(--ink); font-weight: 500; }
+
+/* SOP tables: roles (RACI) with centred letters, and the revision history */
+table.raci th:not(:first-child), table.raci td:not(:first-child) { text-align: center; width: 21mm; }
+table.raci td b { color: var(--green); }
+table.revisions td, table.revisions th { font-size: 8.5pt; }
+table.revisions td:first-child, table.revisions td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }

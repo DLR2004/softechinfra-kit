@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Softechinfra video-call background (1920 × 1080)</title>
+<!--
+  Virtual background for Teams, Zoom and Google Meet. 1920 × 1080, 16:9.
+  Three themes, chosen with ?theme=dark|light|green (the build script renders all three).
+  Layout: the person sits in the middle and lower half, so that area stays calm.
+    - The logo sits top left, inside a 96 px safe margin (apps crop the edges in some layouts).
+    - The big Turn mark is faint, on the right and cropped.
+    - softechinfra.com sits bottom right, small.
+  Logos come from ../../logo/svg. Host Grotesk is loaded by the build script.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
+<style>
+  html, body { margin: 0 }
+  body { width: 1920px; height: 1080px; position: relative; overflow: hidden; font-family: "Host Grotesk", Inter, system-ui, sans-serif }
+  .bg { position: absolute; inset: 0 }
+  .glow { position: absolute; inset: 0 }
+  .mark { position: absolute; right: -150px; top: 70px; height: 1100px }
+  .logo { position: absolute; left: 112px; top: 96px; height: 46px }
+  .tag { position: absolute; left: 112px; top: 166px; font-size: 22px; letter-spacing: -0.005em; line-height: 1.35 }
+  .url { position: absolute; right: 112px; bottom: 84px; font-size: 21px; letter-spacing: 0.01em }
+  .rule { position: absolute; left: 112px; top: 150px; width: 0; height: 0 }
+
+  /* Dark: ink */
+  body.dark .bg { background: #121317 }
+  body.dark .glow { background: radial-gradient(1100px 760px at 46% 62%, rgba(255,255,255,0.055), transparent 70%), radial-gradient(900px 600px at 88% 20%, rgba(143,221,181,0.07), transparent 70%) }
+  body.dark .mark path { fill: #8FDDB5; opacity: 0.09 }
+  body.dark .tag { color: rgba(255,255,255,0.55) }
+  body.dark .url { color: rgba(255,255,255,0.45) }
+
+  /* Light: cream */
+  body.light .bg { background: #F6F5F1 }
+  body.light .glow { background: radial-gradient(1100px 760px at 46% 62%, rgba(255,255,255,0.85), transparent 70%), radial-gradient(900px 600px at 90% 18%, rgba(15,123,85,0.06), transparent 70%) }
+  body.light .mark path { fill: #0F7B55; opacity: 0.075 }
+  body.light .tag { color: #6A6D74 }
+  body.light .url { color: #8A8D93 }
+
+  /* Green: Evergreen */
+  body.green .bg { background: linear-gradient(160deg, #0F7B55 0%, #0B6646 45%, #083B29 100%) }
+  body.green .glow { background: radial-gradient(1100px 760px at 46% 62%, rgba(255,255,255,0.07), transparent 70%) }
+  body.green .mark path { fill: #8FDDB5; opacity: 0.12 }
+  body.green .tag { color: rgba(255,255,255,0.7) }
+  body.green .url { color: rgba(255,255,255,0.6) }
+</style>
+</head>
+<body class="dark">
+  <div class="bg"></div>
+  <div class="glow"></div>
+  <svg class="mark" viewBox="0 0 64.22 100" aria-hidden="true"><path d="M64.22 43.119L64.22 2.84A2.752 2.752 0 0 0 61.292 0.094A45.872 45.872 0 0 0 18.442 42.944A2.752 2.752 0 0 0 21.189 45.872L61.468 45.872A2.752 2.752 0 0 0 64.22 43.119ZM-0 56.881L0 97.16A2.752 2.752 0 0 0 2.928 99.906A45.872 45.872 0 0 0 45.778 57.056A2.752 2.752 0 0 0 43.031 54.128L2.752 54.128A2.752 2.752 0 0 0 -0 56.881Z"/></svg>
+  <img class="logo" id="logo" src="../../logo/svg/softechinfra-logo-on-dark.svg" alt="Softechinfra">
+  <div class="tag">We design, build and run software and AI.</div>
+  <div class="url">softechinfra.com</div>
+  <script>
+    const theme = new URLSearchParams(location.search).get('theme') || 'dark'
+    document.body.className = theme
+    if (theme === 'light') document.getElementById('logo').src = '../../logo/svg/softechinfra-logo.svg'
+    if (theme === 'green') document.getElementById('logo').src = '../../logo/svg/softechinfra-logo-white.svg'
+  </script>
+</body>
+</html>
